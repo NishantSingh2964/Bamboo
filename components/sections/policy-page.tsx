@@ -13,7 +13,7 @@ export function PolicyPage({ title }: { title: string }) {
         <Container className="grid gap-10 lg:grid-cols-[260px_1fr]">
           <aside className="h-fit rounded-md border border-primary/10 p-5">
             <h2 className="text-sm font-semibold text-text">On this page</h2>
-            <ol className="mt-4 space-y-3 text-sm text-muted">
+            <ol className="mt-4 space-y-3 text-sm text-muted"> 
               {sections.map((section) => (
                 <li key={section}>{section}</li>
               ))}
@@ -24,7 +24,7 @@ export function PolicyPage({ title }: { title: string }) {
               <section className="border-b border-primary/10 pb-8" key={section}>
                 <h2 className="font-serif text-2xl text-text">{section}</h2>
                 <p className="mt-4 text-sm leading-7 text-muted">
-                  Policy content will be editable in Sanity as ordered sections with optional rich text blocks.
+                  Policy content will be editable in Sanity as ordered sections  with optional rich text blocks.
                 </p>
               </section>
             ))}
