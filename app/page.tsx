@@ -4,6 +4,8 @@ import { CmsImageSlot } from "@/components/ui/cms-image-slot";
 import { Container } from "@/components/ui/container";
 import { MediaPlaceholder } from "@/components/ui/media-placeholder";
 import { Section } from "@/components/ui/section";
+import { ReelsSection } from "@/components/home/reels-section";
+import { HomeProductCard } from "@/components/home/home-product-card";
 import type { Product } from "@/lib/site-data";
 import { products } from "@/lib/site-data";
 import { getHomePageContent } from "@/sanity/lib/content";
@@ -41,51 +43,6 @@ const testimonials = [
   },
 ];
 
-function StarRating({ count }: { count: number }) {
-  return (
-    <div className="mt-1.5 flex items-center gap-1.5">
-      <span className="flex text-amber-400">
-        {"★★★★"}
-        <span className="text-amber-200">{"★"}</span>
-      </span>
-      <span className="text-xs text-muted">({count})</span>
-    </div>
-  );
-}
-
-function HomeProductCard({ product }: { product: Product }) {
-  return (
-    <article className="group overflow-hidden rounded-xl border border-primary/10 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
-      <a href={`/products/${product.slug}`} className="block">
-        <div className="relative overflow-hidden bg-[#f5f0e8]">
-          <MediaPlaceholder
-            label="Product image"
-            className="aspect-square min-h-0 rounded-none border-0 bg-[linear-gradient(135deg,#f7efe3,#fffaf1_55%,#ead7bd)]"
-          />
-        </div>
-        <div className="px-3 py-3">
-          <h3 className="text-xs font-semibold leading-snug text-text group-hover:text-primary">
-            {product.name}
-          </h3>
-          <StarRating count={98} />
-          <div className="mt-2 flex items-center justify-between">
-            <p className="text-xs font-bold text-text">{product.price}</p>
-            <button
-              className="grid h-7 w-7 place-items-center rounded-md border border-primary/20 text-primary transition-colors hover:bg-primary hover:text-white"
-              aria-label={`Add ${product.name} to cart`}
-              type="button"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
-                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-      </a>
-    </article>
-  );
-}
-
 export default async function Home() {
   const content = await getHomePageContent();
   const hero = content?.hero;
@@ -100,7 +57,7 @@ export default async function Home() {
 
   return (
     <SiteShell transparentNav>
-      <section className="relative -mt-[76px] overflow-hidden bg-cream border-b border-primary/10 min-h-[580px] lg:min-h-[660px] flex items-center">
+      <section className="relative -mt-[76px] overflow-hidden bg-cream border-b border-primary/10 min-h-[520px] lg:min-h-[600px] flex items-center">
         {/* Full Hero Section Background Image */}
         <CmsImageSlot
           image={hero?.image}
@@ -110,29 +67,32 @@ export default async function Home() {
           imageClassName="h-full w-full object-cover object-right lg:object-center"
         />
 
-        {/* Soft Gradient Overlay to ensure crisp text readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-cream via-cream/90 to-cream/30 md:to-transparent max-w-4xl" />
-        <div className="absolute inset-0 bg-cream/20" />
+        {/* Top scrim for transparent navbar text clarity */}
+        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-cream/50 via-cream/15 to-transparent pointer-events-none" />
+
+        {/* Subtle gradient overlay to keep text legible without washing out the hero image */}
+        <div className="absolute inset-0 bg-gradient-to-r from-cream/65 via-cream/30 to-transparent max-w-2xl pointer-events-none" />
 
         {/* Hero Text Content */}
-        <Container className="relative z-10 pt-36 pb-16 sm:pt-44 sm:pb-20 lg:pt-48 lg:pb-24">
-          <div className="max-w-xl">
-            <p className="mb-4 text-sm sm:text-base font-semibold tracking-[0.08em] text-primary">
-              {hero?.eyebrow ?? "Bamboo Homeware"}
-            </p>
-            <h1 className="font-serif text-5xl leading-[0.98] text-text sm:text-6xl lg:text-7xl">
+        <Container className="relative z-10 pt-36 pb-14 sm:pt-42 sm:pb-18 lg:pt-46 lg:pb-20">
+          <div className="max-w-2xl">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-cream/95 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-primary shadow-xs border border-primary/20 backdrop-blur-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+              <span>{hero?.eyebrow ?? "Bamboo Homeware"}</span>
+            </div>
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.08] text-text max-w-2xl">
               {hero?.heading ?? "Bamboo, shaped for everyday life"}
             </h1>
-            <p className="mt-7 text-base sm:text-lg leading-8 text-muted">
+            <p className="mt-6 max-w-xl text-base sm:text-lg leading-8 text-text/80">
               {hero?.description ??
                 "Thoughtfully designed bamboo home essentials that bring natural beauty, durability and calm to your everyday spaces."}
             </p>
             <Button
-              className="mt-8 h-14 rounded-full px-8 text-base bg-primary hover:bg-primary/90 text-white shadow-sm inline-flex items-center gap-2"
+              className="mt-8 h-12 rounded-full px-8 text-sm font-semibold bg-primary hover:bg-primary/90 text-white shadow-xs inline-flex items-center gap-2"
               href={hero?.primaryCta?.href ?? "/shop"}
             >
               <span>{hero?.primaryCta?.label ?? "Shop Home Essentials"}</span>
-              <ArrowRight className="h-5 w-5" />
+              <ArrowRight className="h-4 w-4" />
             </Button>
           </div>
         </Container>
@@ -162,19 +122,31 @@ export default async function Home() {
 
       <Section className="bg-cream">
         <Container>
-          <div className="mb-8 flex items-end justify-between gap-6">
+          {/* Two-column intro header */}
+          <div className="mb-12 grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
             <div>
-              <h2 className="font-serif text-4xl text-text">Bestsellers</h2>
-              <p className="mt-2 text-sm text-muted">Our most loved bamboo homeware.</p>
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-primary">
+                Our Products
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-text">
+                The soothing feeling of bamboo
+              </h2>
             </div>
-            <Button href="/shop" variant="ghost" className="hidden sm:inline-flex items-center gap-1.5">
-              <span>View All</span>
-              <ArrowRight className="h-4 w-4" />
-            </Button>
+            <div>
+              <p className="text-sm sm:text-base leading-7 text-muted">
+                Each piece is thoughtfully crafted from sustainably sourced bamboo — bringing warmth, texture and natural elegance into your everyday spaces. Designed to last, made to be loved.
+              </p>
+              <Button
+                href="/shop"
+                className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-primary px-7 text-sm font-medium text-white shadow-xs hover:bg-primary/90"
+              >
+                <span>All Products</span>
+              </Button>
+            </div>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-            {products.map((product) => (
-              <HomeProductCard key={product.slug} product={product} />
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {products.slice(0, 4).map((product, idx) => (
+              <HomeProductCard key={product.slug} product={product} index={idx} />
             ))}
           </div>
         </Container>
@@ -196,13 +168,13 @@ export default async function Home() {
 
             {/* Right: Text */}
             <div className="flex flex-col justify-center">
-              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-primary">
                 Our Story
               </p>
-              <h2 className="font-serif text-4xl leading-[1.12] text-text sm:text-[2.8rem]">
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-text">
                 {story?.heading ?? "Pure by design, Kind to the planet."}
               </h2>
-              <p className="mt-6 text-sm leading-7 text-muted">
+              <p className="mt-5 text-sm sm:text-base leading-7 text-muted">
                 {story?.description ??
                   "At VANA, we believe in a simpler, greener tomorrow. Our bamboo homeware is crafted with care — combining natural materials, timeless design and a commitment to a more sustainable lifestyle."}
               </p>
@@ -225,8 +197,15 @@ export default async function Home() {
         <Container>
           {/* Section header */}
           <div className="mb-10">
-            <h2 className="font-serif text-3xl text-text sm:text-4xl">What our customers say</h2>
-            <p className="mt-2 text-sm text-muted">Real homes. Real stories. Loved by many.</p>
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-primary">
+              Testimonials
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-text">
+              What our customers say
+            </h2>
+            <p className="mt-3 text-sm sm:text-base leading-7 text-muted">
+              Real homes. Real stories. Loved by many.
+            </p>
           </div>
 
           {/* Testimonial Cards */}
@@ -267,8 +246,7 @@ export default async function Home() {
       </Section>
 
       <Section compact className="bg-cream">
-        <Container>
-          <div className="relative min-h-[320px] overflow-hidden rounded-md bg-primary/20 px-6 py-16 text-center text-white">
+          <div className="relative min-h-[440px] lg:min-h-[480px] overflow-hidden rounded-none bg-primary/20 px-8 py-20 sm:py-24 lg:py-28 text-center text-white flex items-center justify-center">
             <CmsImageSlot
               image={newsletter?.image}
               alt={newsletter?.heading ?? "VANA bamboo promise"}
@@ -277,22 +255,24 @@ export default async function Home() {
               imageClassName="object-cover"
             />
             <div className="absolute inset-0 bg-black/35" />
-            <div className="relative z-10 mx-auto max-w-4xl">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-white/90">Our Promise</p>
-              <h2 className="font-serif text-3xl sm:text-4xl text-white">
+            <div className="relative z-10 mx-auto max-w-5xl">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-white/90">Our Promise</p>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-white">
                 {newsletter?.heading ?? "A greener home, a brighter future."}
               </h2>
-              <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-white/90">
+              <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg leading-8 text-white/90">
                 {newsletter?.description ?? "Sustainable bamboo. Thoughtfully designed. Made for everyday life."}
               </p>
-              <Button className="mt-7 bg-accent hover:bg-text text-white inline-flex items-center gap-2" href={newsletter?.primaryCta?.href ?? "/shop"}>
+              <Button className="mt-9 h-12 px-9 text-sm font-semibold bg-accent hover:bg-text text-white inline-flex items-center gap-2 rounded-full shadow-xs" href={newsletter?.primaryCta?.href ?? "/shop"}>
                 <span>{newsletter?.primaryCta?.label ?? "Shop Now"}</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-5 w-5" />
               </Button>
             </div>
           </div>
-        </Container>
       </Section>
+
+      {/* Reels Section - Below CTA and above Footer */}
+      <ReelsSection content={content?.reelsSection} />
     </SiteShell>
   );
 }

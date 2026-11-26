@@ -29,6 +29,25 @@ export const homePage = defineType({
     defineField({ name: "storyTeaser", title: "Story Teaser", type: "heroSection" }),
     defineField({ name: "testimonials", title: "Testimonials", type: "array", of: [{ type: "testimonial" }] }),
     defineField({ name: "newsletterCta", title: "Newsletter CTA", type: "heroSection" }),
+    defineField({
+      name: "reelsSection",
+      title: "Reels Section",
+      type: "object",
+      fields: [
+        defineField({ name: "eyebrow", title: "Eyebrow", type: "string", initialValue: "Watch & Shop" }),
+        defineField({ name: "heading", title: "Heading", type: "string", initialValue: "Moments in Motion" }),
+        defineField({
+          name: "description",
+          title: "Description",
+          type: "text",
+          rows: 2,
+          initialValue: "Explore how our handcrafted bamboo homeware brings calm, sustainable warmth to real spaces.",
+        }),
+        defineField({ name: "instagramHandle", title: "Instagram Handle", type: "string", initialValue: "@vanabamboo" }),
+        defineField({ name: "instagramUrl", title: "Instagram Profile URL", type: "url", initialValue: "https://instagram.com" }),
+        defineField({ name: "reels", title: "Reels List", type: "array", of: [{ type: "reelItem" }] }),
+      ],
+    }),
     defineField({ name: "seo", title: "SEO", type: "seo" }),
   ],
 });

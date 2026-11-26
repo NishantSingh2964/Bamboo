@@ -14,7 +14,7 @@ import {
 } from "./documents/pages";
 import { material, product, productCategory, productReview } from "./documents/product";
 import { siteSettings } from "./documents/settings";
-import { buttonLink, faqItem, featureItem, heroSection, policySection, seo, testimonial, valueItem } from "./objects/shared";
+import { buttonLink, faqItem, featureItem, heroSection, policySection, reelItem, seo, testimonial, valueItem } from "./objects/shared";
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -24,6 +24,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     featureItem,
     valueItem,
     testimonial,
+    reelItem,
     faqItem,
     policySection,
     siteSettings,

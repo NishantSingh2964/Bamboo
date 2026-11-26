@@ -18,7 +18,7 @@ export default async function ContactPage() {
   return (
     <SiteShell transparentNav>
       <main className="bg-cream">
-        <section className="relative -mt-[76px] overflow-hidden bg-cream border-b border-primary/10 min-h-[440px] lg:min-h-[500px] flex items-center">
+        <section className="relative -mt-[76px] overflow-hidden bg-cream border-b border-primary/10 min-h-[520px] lg:min-h-[600px] flex items-center">
           {/* Full Hero Section Background Image */}
           <CmsImageSlot
             image={hero?.image}
@@ -29,22 +29,22 @@ export default async function ContactPage() {
           />
 
           {/* Top scrim for transparent navbar text clarity */}
-          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-cream/80 via-cream/30 to-transparent pointer-events-none" />
+          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-cream/50 via-cream/15 to-transparent pointer-events-none" />
 
-          {/* Gradient overlay for text readability */}
-          <div className="absolute inset-0 bg-gradient-to-r from-cream/70 via-cream/40 to-transparent max-w-2xl pointer-events-none" />
+          {/* Subtle gradient overlay to keep text legible without washing out the hero image */}
+          <div className="absolute inset-0 bg-gradient-to-r from-cream/65 via-cream/30 to-transparent max-w-2xl pointer-events-none" />
 
           {/* Hero Content */}
-          <Container className="relative z-10 pt-36 pb-12 sm:pt-40 sm:pb-16 lg:pt-44 lg:pb-20">
-            <div className="max-w-xl">
+          <Container className="relative z-10 pt-36 pb-14 sm:pt-42 sm:pb-18 lg:pt-46 lg:pb-20">
+            <div className="max-w-2xl">
               <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-cream/95 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-primary shadow-xs border border-primary/20 backdrop-blur-sm">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                 <span>{hero?.eyebrow ?? "Get in touch"}</span>
               </div>
-              <h1 className="max-w-xl font-serif text-5xl leading-[1.02] text-text sm:text-6xl drop-shadow-[0_1px_2px_rgba(255,255,255,0.6)]">
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.08] text-text max-w-2xl">
                 {hero?.heading ?? "We'd love to hear from you"}
               </h1>
-              <p className="mt-7 max-w-xl text-lg leading-8 text-text/85">
+              <p className="mt-6 max-w-xl text-base sm:text-lg leading-8 text-text/85">
                 {hero?.description ??
                   "Have a question, feedback, or just want to say hello? Our team is here to help. Fill out the form or reach us through the details below."}
               </p>
@@ -55,11 +55,13 @@ export default async function ContactPage() {
         <section className="py-12">
           <Container className="grid gap-16 lg:grid-cols-[1fr_0.92fr]">
             <section>
-              <p className="mb-4 text-xs font-bold uppercase tracking-[0.26em] text-accent">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-primary">
                 {content?.formEyebrow ?? "Send us a message"}
               </p>
-              <h2 className="font-serif text-4xl text-text sm:text-5xl">{content?.formTitle ?? "Let's talk"}</h2>
-              <p className="mt-4 max-w-2xl text-base leading-8 text-muted">
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-text">
+                {content?.formTitle ?? "Let's talk"}
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm sm:text-base leading-7 text-muted">
                 {content?.formIntro ??
                   "Whether you have a question about our products, need help with an order, or just want to share your thoughts, we're all ears."}
               </p>
@@ -86,18 +88,18 @@ export default async function ContactPage() {
                     placeholder="Type your message here..."
                   />
                 </label>
-                <Button className="h-14 w-full rounded-md text-base inline-flex items-center justify-center gap-2" type="submit">
+                <Button className="h-12 w-full rounded-full text-sm font-semibold inline-flex items-center justify-center gap-2 shadow-xs" type="submit">
                   <span>Send Message</span>
-                  <ArrowRight className="h-5 w-5" />
+                  <ArrowRight className="h-4 w-4" />
                 </Button>
               </form>
             </section>
 
             <aside>
-              <p className="mb-4 text-xs font-bold uppercase tracking-[0.26em] text-accent">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-primary">
                 {content?.detailsEyebrow ?? "Other ways to reach us"}
               </p>
-              <h2 className="font-serif text-4xl text-text sm:text-5xl">
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-text">
                 {content?.detailsTitle ?? "Contact Details"}
               </h2>
 

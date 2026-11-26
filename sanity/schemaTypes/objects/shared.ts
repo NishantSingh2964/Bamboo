@@ -100,3 +100,18 @@ export const policySection = defineType({
     }),
   ],
 });
+
+export const reelItem = defineType({
+  name: "reelItem",
+  title: "Reel Item",
+  type: "object",
+  fields: [
+    defineField({ name: "title", title: "Title", type: "string", validation: (Rule) => Rule.required() }),
+    defineField({ name: "handle", title: "Creator Handle", type: "string", initialValue: "@vanabamboo" }),
+    defineField({ name: "thumbnail", title: "Thumbnail / Cover Image", type: "image", options: { hotspot: true } }),
+    defineField({ name: "videoUrl", title: "Video URL", type: "url" }),
+    defineField({ name: "duration", title: "Duration", type: "string", initialValue: "0:30" }),
+    defineField({ name: "views", title: "Views / Likes Count", type: "string", initialValue: "14.2k" }),
+    defineField({ name: "product", title: "Tagged Product", type: "reference", to: [{ type: "product" }] }),
+  ],
+});

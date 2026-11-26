@@ -43,7 +43,7 @@ export function Navbar({
   const [showAnnouncement, setShowAnnouncement] = useState(true);
   const [cartCount, setCartCount] = useState(2); // Default badge count as shown in design mockup
 
-  const enableTransparent = transparentAtTop ?? (pathname === "/" || pathname === "/about" || pathname === "/shop" || pathname === "/contact");
+  const enableTransparent = transparentAtTop ?? (pathname === "/" || pathname === "/about" || pathname === "/shop" || pathname === "/contact" || pathname === "/journal");
   const isTransparent = enableTransparent && !isScrolled;
 
   useEffect(() => {

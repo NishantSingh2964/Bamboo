@@ -57,12 +57,36 @@ export type CmsBlogPost = {
   author?: { name?: string; image?: unknown };
 };
 
+export type CmsReel = {
+  title?: string;
+  handle?: string;
+  thumbnail?: unknown;
+  videoUrl?: string;
+  duration?: string;
+  views?: string;
+  product?: {
+    title?: string;
+    slug?: { current?: string };
+    price?: number;
+  };
+};
+
+export type CmsReelsSection = {
+  eyebrow?: string;
+  heading?: string;
+  description?: string;
+  instagramHandle?: string;
+  instagramUrl?: string;
+  reels?: CmsReel[];
+};
+
 export type HomePageContent = {
   hero?: CmsHero;
   featureStrip?: CmsFeature[];
   storyTeaser?: CmsHero;
   testimonials?: CmsTestimonial[];
   newsletterCta?: CmsHero;
+  reelsSection?: CmsReelsSection;
 };
 
 export type ShopPageContent = {
@@ -108,7 +132,27 @@ export async function getHomePageContent(): Promise<HomePageContent | null> {
         featureStrip,
         storyTeaser,
         testimonials,
-        newsletterCta
+        newsletterCta,
+        reelsSection{
+          eyebrow,
+          heading,
+          description,
+          instagramHandle,
+          instagramUrl,
+          reels[]{
+            title,
+            handle,
+            thumbnail,
+            videoUrl,
+            duration,
+            views,
+            product->{
+              title,
+              slug,
+              price
+            }
+          }
+        }
       }`,
     );
   } catch (error) {
