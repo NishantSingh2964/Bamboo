@@ -26,7 +26,13 @@ const navLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
-export function Navbar({ minimal = false }: { minimal?: boolean }) {
+export function Navbar({
+  minimal = false,
+  transparentAtTop,
+}: {
+  minimal?: boolean;
+  transparentAtTop?: boolean;
+}) {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isShopHovered, setIsShopHovered] = useState(false);
@@ -36,6 +42,9 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [showAnnouncement, setShowAnnouncement] = useState(true);
   const [cartCount, setCartCount] = useState(2); // Default badge count as shown in design mockup
+
+  const enableTransparent = transparentAtTop ?? (pathname === "/" || pathname === "/about" || pathname === "/shop" || pathname === "/contact");
+  const isTransparent = enableTransparent && !isScrolled;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -54,9 +63,9 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
 
   return (
     <>
-      {/* Top Announcement Bar */}
+      {/* Top Announcement Bar - Kept Signature Brand Green */}
       {showAnnouncement && !minimal && (
-        <div className="bg-primary px-4 py-2 text-xs font-medium text-leaf transition-all">
+        <div className="bg-primary px-4 py-2 text-xs font-medium text-leaf transition-all duration-300">
           <Container className="flex items-center justify-between gap-4">
             <div className="mx-auto flex items-center justify-center gap-2 text-center">
               <RiLeafLine className="h-3.5 w-3.5 text-accent animate-pulse" />
@@ -76,19 +85,21 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
         </div>
       )}
 
-      {/* Main Navbar */}
+      {/* Main Navbar - Pure Transparent & No Lower Border / Blur at Top (0,0) */}
       <header
-        className={`sticky top-0 z-40 transition-all duration-300 border-b ${
-          isScrolled
-            ? "border-primary/15 bg-cream/95 backdrop-blur-md shadow-sm"
-            : "border-primary/10 bg-cream/90 backdrop-blur-sm"
+        className={`sticky top-0 z-40 transition-all duration-300 ${
+          isTransparent
+            ? "bg-transparent border-b-0 border-transparent shadow-none"
+            : isScrolled
+              ? "border-b border-primary/15 bg-cream/95 backdrop-blur-md shadow-sm"
+              : "border-b border-primary/10 bg-cream/90 backdrop-blur-sm"
         }`}
       >
         <Container className="flex h-[76px] items-center justify-between gap-6">
           {/* Left Branding: Logo + Subtitle */}
           <div className="flex items-center gap-3">
             <Link href="/" className="group flex items-center gap-3">
-              <span className="font-serif text-3xl sm:text-4xl tracking-[0.14em] text-foreground font-bold group-hover:text-primary transition-colors">
+              <span className="font-serif text-3xl sm:text-4xl tracking-[0.14em] font-bold text-foreground group-hover:text-primary transition-colors">
                 VANA
               </span>
               <span className="h-5 w-[1px] bg-foreground/20 hidden sm:inline-block" aria-hidden="true" />
@@ -100,10 +111,16 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
 
           {/* Center Navigation Links */}
           {!minimal && (
-            <nav className="hidden items-center gap-9 text-sm font-medium text-foreground md:flex">
+            <nav className="hidden items-center gap-8 text-sm font-medium md:flex">
               {navLinks.map((item) => {
                 const isActive =
                   pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+
+                const linkClasses = `flex items-center gap-1.5 transition-colors py-1 ${
+                  isActive
+                    ? "text-primary font-bold"
+                    : "text-foreground hover:text-primary font-medium"
+                }`;
 
                 if (item.hasDropdown) {
                   return (
@@ -113,28 +130,18 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
                       onMouseEnter={() => setIsShopHovered(true)}
                       onMouseLeave={() => setIsShopHovered(false)}
                     >
-                      <Link
-                        href={item.href}
-                        className={`flex items-center gap-1.5 transition-colors py-1 ${
-                          isActive ? "text-primary font-semibold" : "hover:text-primary"
-                        }`}
-                      >
-                        {item.label}
+                      <Link href={item.href} className={linkClasses}>
+                        <span>{item.label}</span>
                         <ChevronDown
                           className={`h-4 w-4 transition-transform duration-200 ${
-                            isShopHovered ? "rotate-180 text-primary" : "text-muted"
+                            isShopHovered ? "rotate-180 text-primary" : isActive ? "text-primary" : "text-muted"
                           }`}
                         />
                       </Link>
 
-                      {/* Accent Active Indicator line matching design */}
-                      {isActive && (
-                        <span className="absolute bottom-2 left-0 right-0 h-[2px] rounded-full bg-accent" />
-                      )}
-
                       {/* Dropdown Menu */}
                       {isShopHovered && (
-                        <div className="absolute left-1/2 top-full w-[480px] -translate-x-1/2 rounded-xl border border-primary/10 bg-white p-6 shadow-xl backdrop-blur-md animate-in fade-in slide-in-from-top-2 duration-200">
+                        <div className="absolute left-1/2 top-full w-[480px] -translate-x-1/2 rounded-xl border border-primary/10 bg-white p-6 shadow-xl backdrop-blur-md animate-in fade-in slide-in-from-top-2 duration-200 text-foreground">
                           <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-3">
                               <p className="text-xs font-bold uppercase tracking-wider text-muted">
@@ -185,17 +192,8 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
                 }
 
                 return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`relative py-4 transition-colors ${
-                      isActive ? "text-primary font-semibold" : "hover:text-primary"
-                    }`}
-                  >
-                    <span className="py-1">{item.label}</span>
-                    {isActive && (
-                      <span className="absolute bottom-2 left-0 right-0 h-[2px] rounded-full bg-accent" />
-                    )}
+                  <Link key={item.href} href={item.href} className={linkClasses}>
+                    <span>{item.label}</span>
                   </Link>
                 );
               })}
@@ -204,7 +202,7 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
 
           {/* Right Action Icons */}
           {!minimal ? (
-            <div className="flex items-center gap-4 text-foreground">
+            <div className="flex items-center gap-3 text-foreground">
               {/* Search Toggle Icon */}
               <button
                 type="button"
@@ -233,7 +231,7 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
               >
                 <FiShoppingBag className="h-5 w-5 stroke-[1.8]" />
                 {cartCount > 0 && (
-                  <span className="absolute -right-1 -top-0.5 grid h-5 w-5 place-items-center rounded-full bg-accent text-[11px] font-bold text-white shadow-sm ring-2 ring-cream">
+                  <span className="absolute -right-1 -top-0.5 grid h-5 w-5 place-items-center rounded-full bg-accent text-[11px] font-bold text-white shadow-xs ring-2 ring-cream">
                     {cartCount}
                   </span>
                 )}
@@ -244,7 +242,7 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
                 type="button"
                 aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="grid h-10 w-10 place-items-center rounded-full hover:bg-primary/5 md:hidden text-foreground hover:text-primary transition-colors"
+                className="grid h-10 w-10 place-items-center rounded-full md:hidden hover:bg-primary/5 text-foreground hover:text-primary transition-colors"
               >
                 {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
               </button>
@@ -262,7 +260,10 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
 
       {/* Expandable Quick Search Bar */}
       {isSearchOpen && (
-        <div className="sticky top-[76px] z-30 border-b border-primary/10 bg-white/95 px-4 py-4 shadow-md backdrop-blur-md animate-in fade-in slide-in-from-top-1">
+        <div
+          className={`border-b border-primary/10 bg-white/95 px-4 py-4 shadow-md backdrop-blur-md animate-in fade-in slide-in-from-top-1 ${enableTransparent ? "fixed top-[76px] left-0 right-0 z-30" : "sticky top-[76px] z-30"
+            }`}
+        >
           <Container className="max-w-3xl">
             <div className="relative flex items-center">
               <FiSearch className="absolute left-4 h-5 w-5 text-muted" />
@@ -335,9 +336,8 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`text-2xl font-serif py-2 border-b border-primary/10 flex items-center justify-between ${
-                      isActive ? "text-primary font-bold" : "text-foreground hover:text-primary"
-                    }`}
+                    className={`text-2xl font-serif py-2 border-b border-primary/10 flex items-center justify-between ${isActive ? "text-primary font-bold" : "text-foreground hover:text-primary"
+                      }`}
                   >
                     <span>{item.label}</span>
                     <ArrowRight className="h-5 w-5 text-primary/40" />

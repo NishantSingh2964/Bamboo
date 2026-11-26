@@ -16,28 +16,39 @@ export default async function ContactPage() {
   const studioCta = content?.studioCta;
 
   return (
-    <SiteShell>
+    <SiteShell transparentNav>
       <main className="bg-cream">
-        <section className="overflow-hidden">
-          <Container className="grid min-h-[380px] items-center gap-10 py-12 lg:grid-cols-[0.88fr_1.12fr]">
-            <div>
-              <p className="mb-4 text-xs font-bold uppercase tracking-[0.26em] text-accent">
-                {hero?.eyebrow ?? "Get in touch"}
-              </p>
-              <h1 className="max-w-xl font-serif text-5xl leading-[1.02] text-text sm:text-6xl">
+        <section className="relative -mt-[76px] overflow-hidden bg-cream border-b border-primary/10 min-h-[440px] lg:min-h-[500px] flex items-center">
+          {/* Full Hero Section Background Image */}
+          <CmsImageSlot
+            image={hero?.image}
+            alt={hero?.heading ?? "Contact us"}
+            label="Contact hero image from CMS"
+            className="absolute inset-0 h-full w-full rounded-none border-0 bg-[radial-gradient(circle_at_58%_58%,#d98e2b_0_13%,transparent_14%),linear-gradient(110deg,#fffaf1_0%,#f2eee5_45%,#d7e2c2_100%)] text-primary/45"
+            imageClassName="h-full w-full object-cover object-center"
+          />
+
+          {/* Top scrim for transparent navbar text clarity */}
+          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-cream/80 via-cream/30 to-transparent pointer-events-none" />
+
+          {/* Gradient overlay for text readability */}
+          <div className="absolute inset-0 bg-gradient-to-r from-cream/70 via-cream/40 to-transparent max-w-2xl pointer-events-none" />
+
+          {/* Hero Content */}
+          <Container className="relative z-10 pt-36 pb-12 sm:pt-40 sm:pb-16 lg:pt-44 lg:pb-20">
+            <div className="max-w-xl">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-cream/95 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-primary shadow-xs border border-primary/20 backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                <span>{hero?.eyebrow ?? "Get in touch"}</span>
+              </div>
+              <h1 className="max-w-xl font-serif text-5xl leading-[1.02] text-text sm:text-6xl drop-shadow-[0_1px_2px_rgba(255,255,255,0.6)]">
                 {hero?.heading ?? "We'd love to hear from you"}
               </h1>
-              <p className="mt-7 max-w-xl text-lg leading-8 text-muted">
+              <p className="mt-7 max-w-xl text-lg leading-8 text-text/85">
                 {hero?.description ??
                   "Have a question, feedback, or just want to say hello? Our team is here to help. Fill out the form or reach us through the details below."}
               </p>
             </div>
-            <CmsImageSlot
-              image={hero?.image}
-              alt={hero?.heading ?? "Contact us"}
-              label="Contact hero image from CMS"
-              className="min-h-[360px] rounded-none border-0 bg-[radial-gradient(circle_at_58%_58%,#d98e2b_0_13%,transparent_14%),linear-gradient(110deg,#fffaf1_0%,#f2eee5_45%,#d7e2c2_100%)] text-primary/45"
-            />
           </Container>
         </section>
 

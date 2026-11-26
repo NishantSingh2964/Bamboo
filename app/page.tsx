@@ -99,8 +99,8 @@ export default async function Home() {
   const newsletter = content?.newsletterCta;
 
   return (
-    <SiteShell>
-      <section className="relative overflow-hidden bg-cream border-b border-primary/10 min-h-[580px] lg:min-h-[640px] flex items-center">
+    <SiteShell transparentNav>
+      <section className="relative -mt-[76px] overflow-hidden bg-cream border-b border-primary/10 min-h-[580px] lg:min-h-[660px] flex items-center">
         {/* Full Hero Section Background Image */}
         <CmsImageSlot
           image={hero?.image}
@@ -115,7 +115,7 @@ export default async function Home() {
         <div className="absolute inset-0 bg-cream/20" />
 
         {/* Hero Text Content */}
-        <Container className="relative z-10 py-16 sm:py-20 lg:py-24">
+        <Container className="relative z-10 pt-36 pb-16 sm:pt-44 sm:pb-20 lg:pt-48 lg:pb-24">
           <div className="max-w-xl">
             <p className="mb-4 text-sm sm:text-base font-semibold tracking-[0.08em] text-primary">
               {hero?.eyebrow ?? "Bamboo Homeware"}

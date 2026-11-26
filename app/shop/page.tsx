@@ -136,9 +136,9 @@ export default async function ShopPage() {
 
   return (
     <>
-      <Navbar />
+      <Navbar transparentAtTop />
       <main className="bg-cream">
-        <section className="relative overflow-hidden bg-cream border-b border-primary/10 min-h-[360px] lg:min-h-[420px] flex items-center">
+        <section className="relative -mt-[76px] overflow-hidden bg-cream border-b border-primary/10 min-h-[440px] lg:min-h-[500px] flex items-center">
           {/* Full Background Image */}
           <CmsImageSlot
             image={hero?.image}
@@ -148,18 +148,23 @@ export default async function ShopPage() {
             imageClassName="h-full w-full object-cover object-center"
           />
 
-          {/* Gradient overlay for text readability */}
-          <div className="absolute inset-0 bg-gradient-to-r from-cream/85 via-cream/60 to-transparent max-w-3xl" />
-          <div className="absolute inset-0 bg-cream/5" />
+          {/* Top scrim for transparent navbar text clarity across full width */}
+          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-cream/80 via-cream/30 to-transparent pointer-events-none" />
+
+          {/* Gradient overlay for text readability (subtle to keep hero image prominent) */}
+          <div className="absolute inset-0 bg-gradient-to-r from-cream/60 via-cream/25 to-transparent max-w-2xl pointer-events-none" />
 
           {/* Text Content */}
-          <Container className="relative z-10 py-12 sm:py-16 lg:py-20">
+          <Container className="relative z-10 pt-36 pb-12 sm:pt-40 sm:pb-16 lg:pt-44 lg:pb-20">
             <div className="max-w-xl">
-              <p className="mb-3 text-sm font-semibold text-primary">{hero?.eyebrow ?? "Shop"}</p>
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-cream/95 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-primary shadow-xs border border-primary/20 backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                <span>{hero?.eyebrow ?? "Shop"}</span>
+              </div>
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.02] text-text">
                 {hero?.heading ?? "Thoughtful bamboo for a simpler life"}
               </h1>
-              <p className="mt-5 text-base sm:text-lg leading-8 text-muted">
+              <p className="mt-5 text-base sm:text-lg leading-8 text-text/80">
                 {hero?.description ??
                   "Discover sustainable, handcrafted bamboo essentials for your home, kitchen and everyday moments."}
               </p>

@@ -48,28 +48,39 @@ export default async function AboutPage() {
   const journey = content?.journeyCta;
 
   return (
-    <SiteShell>
+    <SiteShell transparentNav>
       <main className="bg-cream">
-        <section className="overflow-hidden">
-          <Container className="grid min-h-[460px] items-center gap-10 py-12 lg:grid-cols-[0.85fr_1.15fr]">
-            <div className="relative z-10">
-              <p className="mb-4 text-sm font-bold uppercase tracking-[0.22em] text-primary">
-                {hero?.eyebrow ?? "About VANA"}
-              </p>
+        <section className="relative -mt-[76px] overflow-hidden bg-cream border-b border-primary/10 min-h-[580px] lg:min-h-[660px] flex items-center">
+          {/* Full Hero Section Background Image */}
+          <CmsImageSlot
+            image={hero?.image}
+            alt={hero?.heading ?? "About VANA"}
+            label="About hero image from CMS"
+            className="absolute inset-0 h-full w-full rounded-none border-0 bg-[radial-gradient(circle_at_70%_55%,#d98e2b_0_12%,transparent_13%),linear-gradient(110deg,#fffaf1_0%,#f3eee3_45%,#d7e2c2_100%)] text-primary/45"
+            imageClassName="h-full w-full object-cover object-right lg:object-center"
+          />
+
+          {/* Top scrim for transparent navbar text clarity across full width */}
+          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-cream/80 via-cream/30 to-transparent pointer-events-none" />
+
+          {/* Gradient overlay for text readability (subtle to keep hero image prominent) */}
+          <div className="absolute inset-0 bg-gradient-to-r from-cream/60 via-cream/25 to-transparent max-w-2xl pointer-events-none" />
+
+          {/* Hero Content */}
+          <Container className="relative z-10 pt-36 pb-16 sm:pt-44 sm:pb-20 lg:pt-48 lg:pb-24">
+            <div className="max-w-2xl">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-cream/95 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-primary shadow-xs border border-primary/20 backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                <span>{hero?.eyebrow ?? "About VANA"}</span>
+              </div>
               <h1 className="max-w-2xl font-serif text-5xl leading-[1.02] text-text sm:text-6xl">
                 {hero?.heading ?? "Thoughtful home essentials for a better tomorrow."}
               </h1>
-              <p className="mt-7 max-w-xl text-lg leading-8 text-muted">
+              <p className="mt-7 max-w-xl text-lg leading-8 text-text/80">
                 {hero?.description ??
                   "At VANA, we believe that everyday objects should do more, for your home, for your well-being, and for the planet. Our bamboo homeware is designed to bring natural beauty, sustainable living and lasting quality into your everyday life."}
               </p>
             </div>
-            <CmsImageSlot
-              image={hero?.image}
-              alt={hero?.heading ?? "About VANA"}
-              label="About hero image from CMS"
-              className="min-h-[420px] rounded-none border-0 bg-[radial-gradient(circle_at_70%_55%,#d98e2b_0_12%,transparent_13%),linear-gradient(110deg,#fffaf1_0%,#f3eee3_45%,#d7e2c2_100%)] text-primary/45"
-            />
           </Container>
         </section>
 
