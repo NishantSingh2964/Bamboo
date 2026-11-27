@@ -115,3 +115,37 @@ export const reelItem = defineType({
     defineField({ name: "product", title: "Tagged Product", type: "reference", to: [{ type: "product" }] }),
   ],
 });
+
+export const categoryCard = defineType({
+  name: "categoryCard",
+  title: "Category Card",
+  type: "object",
+  fields: [
+    defineField({ name: "name", title: "Category Name", type: "string", validation: (Rule) => Rule.required() }),
+    defineField({ name: "description", title: "Description / Tagline", type: "string" }),
+    defineField({ name: "image", title: "Category Image", type: "image", options: { hotspot: true } }),
+    defineField({ name: "productCount", title: "Product Count Text", type: "string" }),
+  ],
+});
+
+export const newsletterCta = defineType({
+  name: "newsletterCta",
+  title: "Newsletter CTA",
+  type: "object",
+  fields: [
+    defineField({ name: "eyebrow", title: "Eyebrow", type: "string", initialValue: "Join The Movement" }),
+    defineField({ name: "heading", title: "Heading", type: "string", initialValue: "Simple living, delivered to your inbox." }),
+    defineField({
+      name: "description",
+      title: "Description",
+      type: "text",
+      rows: 2,
+      initialValue: "Subscribe for seasonal bamboo collections, mindful living stories, and 10% off your first order.",
+    }),
+    defineField({ name: "image", title: "Background Image", type: "image", options: { hotspot: true } }),
+    defineField({ name: "buttonText", title: "Subscribe Button Text", type: "string", initialValue: "Subscribe" }),
+    defineField({ name: "placeholder", title: "Input Placeholder", type: "string", initialValue: "Enter your email address..." }),
+    defineField({ name: "disclaimer", title: "Disclaimer Note", type: "string", initialValue: "No spam, ever. Unsubscribe anytime with a single click." }),
+    defineField({ name: "primaryCta", title: "Optional Secondary Link", type: "buttonLink" }),
+  ],
+});

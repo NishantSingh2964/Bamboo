@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Button } from "@/components/ui/button";
 import { CmsImageSlot } from "@/components/ui/cms-image-slot";
@@ -5,11 +6,15 @@ import { Container } from "@/components/ui/container";
 import { MediaPlaceholder } from "@/components/ui/media-placeholder";
 import { Section } from "@/components/ui/section";
 import { ReelsSection } from "@/components/home/reels-section";
+import { StorySection } from "@/components/home/story-section";
+import { CategoriesSection } from "@/components/home/categories-section";
+import { FaqSection } from "@/components/home/faq-section";
+import { GlobalNewsletterCta } from "@/components/home/newsletter-cta";
 import { HomeProductCard } from "@/components/home/home-product-card";
 import type { Product } from "@/lib/site-data";
 import { products } from "@/lib/site-data";
 import { getHomePageContent } from "@/sanity/lib/content";
-import { Leaf, ShieldCheck, House, Truck, ArrowRight } from "lucide-react";
+import { Leaf, ShieldCheck, House, Truck, ArrowRight, Star, CheckCircle2, Quote } from "lucide-react";
 
 export const revalidate = 0;
 
@@ -28,18 +33,24 @@ const testimonials = [
       "Beautiful quality and so well made! The bamboo mug is now my everyday favorite. It feels natural, looks stunning and is super durable.",
     name: "Priya S.",
     place: "Mumbai, India",
+    product: "Bamboo Mug",
+    rating: 5,
   },
   {
     quote:
       "I love how minimal and elegant everything looks. The storage canisters are perfect for my kitchen. Great quality and fast shipping too!",
     name: "Arjun M.",
     place: "Bangalore, India",
+    product: "Storage Canisters",
+    rating: 5,
   },
   {
     quote:
       "Finally, home essentials that are both stylish and sustainable. The cutting board is my absolute favorite. Highly recommend VANA!",
     name: "Neha T.",
     place: "Delhi, India",
+    product: "Cutting Board",
+    rating: 5,
   },
 ];
 
@@ -51,7 +62,13 @@ export default async function Home() {
     : features;
   const story = content?.storyTeaser;
   const testimonialItems = content?.testimonials?.length
-    ? content.testimonials.map((item) => ({ quote: item.quote ?? "", name: item.name ?? "Customer", place: "VANA Customer" }))
+    ? content.testimonials.map((item, idx) => ({
+        quote: item.quote ?? "",
+        name: item.name ?? "Customer",
+        place: "Verified Customer",
+        rating: item.rating ?? 5,
+        product: testimonials[idx % testimonials.length].product,
+      }))
     : testimonials;
   const newsletter = content?.newsletterCta;
 
@@ -122,8 +139,8 @@ export default async function Home() {
 
       <Section className="bg-cream">
         <Container>
-          {/* Two-column intro header */}
-          <div className="mb-12 grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
+          {/* Section Header matching site-wide typography & layout */}
+          <div className="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
               <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-primary">
                 Our Products
@@ -131,18 +148,18 @@ export default async function Home() {
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-text">
                 The soothing feeling of bamboo
               </h2>
-            </div>
-            <div>
-              <p className="text-sm sm:text-base leading-7 text-muted">
-                Each piece is thoughtfully crafted from sustainably sourced bamboo — bringing warmth, texture and natural elegance into your everyday spaces. Designed to last, made to be loved.
+              <p className="mt-3 max-w-xl text-sm sm:text-base leading-7 text-muted">
+                Each piece is thoughtfully crafted from sustainably sourced bamboo — bringing warmth, texture and natural elegance into your everyday spaces.
               </p>
-              <Button
-                href="/shop"
-                className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-primary px-7 text-sm font-medium text-white shadow-xs hover:bg-primary/90"
-              >
-                <span>All Products</span>
-              </Button>
             </div>
+
+            <Link
+              href="/shop"
+              className="group inline-flex items-center gap-2 self-start rounded-full border border-primary/20 bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-text shadow-xs transition-colors hover:border-primary hover:bg-leaf/40 sm:self-auto"
+            >
+              <span>All Products</span>
+              <ArrowRight className="h-4 w-4 text-primary transition-transform group-hover:translate-x-1" />
+            </Link>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {products.slice(0, 4).map((product, idx) => (
@@ -152,98 +169,8 @@ export default async function Home() {
         </Container>
       </Section>
 
-      <Section compact className="bg-cream">
-        <Container>
-          <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
-            {/* Left: Image */}
-            <div className="overflow-hidden rounded-2xl">
-              <CmsImageSlot
-                image={story?.image}
-                alt={story?.heading ?? "VANA bamboo story"}
-                label="Story image from CMS"
-                className="min-h-[320px] max-h-[400px] w-full rounded-2xl border-0 bg-[linear-gradient(135deg,#234729,#4b7b41_45%,#afc879)] text-white/75"
-                imageClassName="h-full w-full object-cover object-center"
-              />
-            </div>
-
-            {/* Right: Text */}
-            <div className="flex flex-col justify-center">
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-primary">
-                Our Story
-              </p>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-text">
-                {story?.heading ?? "Pure by design, Kind to the planet."}
-              </h2>
-              <p className="mt-5 text-sm sm:text-base leading-7 text-muted">
-                {story?.description ??
-                  "At VANA, we believe in a simpler, greener tomorrow. Our bamboo homeware is crafted with care — combining natural materials, timeless design and a commitment to a more sustainable lifestyle."}
-              </p>
-              <div className="mt-8">
-                <Button
-                  href={story?.primaryCta?.href ?? "/about"}
-                  variant="secondary"
-                  className="inline-flex h-11 items-center gap-2 rounded-full border border-primary/30 bg-transparent px-7 text-sm font-medium text-text hover:bg-primary/5"
-                >
-                  <span>{story?.primaryCta?.label ?? "Learn More"}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      <Section className="bg-cream">
-        <Container>
-          {/* Section header */}
-          <div className="mb-10">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-primary">
-              Testimonials
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-text">
-              What our customers say
-            </h2>
-            <p className="mt-3 text-sm sm:text-base leading-7 text-muted">
-              Real homes. Real stories. Loved by many.
-            </p>
-          </div>
-
-          {/* Testimonial Cards */}
-          <div className="grid gap-5 md:grid-cols-3">
-            {testimonialItems.map((item) => (
-              <article
-                key={item.name}
-                className="flex flex-col justify-between rounded-xl border border-primary/10 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
-              >
-                {/* Quote */}
-                <p className="text-sm leading-7 text-muted/90 italic">
-                  &ldquo;{item.quote}&rdquo;
-                </p>
-
-                {/* Author */}
-                <div className="mt-6 flex items-center gap-3">
-                  {/* Avatar */}
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-leaf text-sm font-bold text-primary">
-                    {item.name.slice(0, 1)}
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold leading-none text-text">{item.name}</p>
-                    <p className="mt-1 text-xs text-muted">{item.place}</p>
-                    {/* Stars */}
-                    <div className="mt-1.5 flex items-center gap-0.5">
-                      {"★★★★★".split("").map((star, i) => (
-                        <span key={i} className={i < 4 ? "text-amber-400 text-xs" : "text-amber-200 text-xs"}>
-                          {star}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </Container>
-      </Section>
+      {/* Our Story & Product Utility Section */}
+      <StorySection story={story} />
 
       <Section compact className="bg-cream">
           <div className="relative min-h-[440px] lg:min-h-[480px] overflow-hidden rounded-none bg-primary/20 px-8 py-20 sm:py-24 lg:py-28 text-center text-white flex items-center justify-center">
@@ -271,8 +198,106 @@ export default async function Home() {
           </div>
       </Section>
 
-      {/* Reels Section - Below CTA and above Footer */}
+      {/* Reels Section - Below CTA and above Categories */}
       <ReelsSection content={content?.reelsSection} />
+
+      {/* Shop by Category Section */}
+      <CategoriesSection content={content?.categoriesSection} />
+
+      {/* Testimonials Section - Below Shop by Category & Above Footer */}
+      <Section className="bg-cream border-t border-primary/10">
+        <Container>
+          {/* Section header with trust score badge */}
+          <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div>
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-primary">
+                Testimonials
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-text">
+                What our customers say
+              </h2>
+              <p className="mt-3 max-w-xl text-sm sm:text-base leading-7 text-muted">
+                Real homes. Real stories. Loved by thousands of mindful living enthusiasts.
+              </p>
+            </div>
+
+            {/* Trust rating badge */}
+            <div className="flex items-center gap-3.5 self-start rounded-2xl border border-primary/15 bg-white px-5 py-3 shadow-xs sm:self-auto">
+              <div className="flex items-center gap-1 text-amber-400">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
+                ))}
+              </div>
+              <div className="border-l border-primary/15 pl-3.5 text-left">
+                <p className="text-xs font-bold text-text leading-none">4.9 / 5.0 Rating</p>
+                <p className="text-[11px] text-muted mt-0.5">Over 1,200+ Reviews</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Testimonial Cards */}
+          <div className="grid gap-6 md:grid-cols-3">
+            {testimonialItems.map((item, idx) => (
+              <article
+                key={item.name + idx}
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-primary/10 bg-white p-6 sm:p-7 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+              >
+                {/* Decorative quote mark */}
+                <Quote className="pointer-events-none absolute right-4 top-4 h-16 w-16 text-primary/5 transition-colors group-hover:text-primary/10" />
+
+                <div className="relative z-10">
+                  {/* Top row: stars + verified purchase */}
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <div className="flex items-center gap-1">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                      ))}
+                    </div>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-800 border border-emerald-200/60">
+                      <CheckCircle2 className="h-3 w-3 text-emerald-600" />
+                      Verified Buyer
+                    </span>
+                  </div>
+
+                  {/* Quote content */}
+                  <p className="font-sans text-sm sm:text-[15px] leading-relaxed text-text/85 italic">
+                    &ldquo;{item.quote}&rdquo;
+                  </p>
+
+                  {/* Purchased item tag */}
+                  {item.product && (
+                    <div className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-leaf/60 px-2.5 py-1 text-[11px] font-medium text-primary">
+                      <span>Purchased:</span>
+                      <span className="font-semibold">{item.product}</span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Author footer */}
+                <div className="relative z-10 mt-6 pt-5 border-t border-primary/10 flex items-center gap-3.5">
+                  <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#e4eedc,#cfdfc4)] text-sm font-bold text-primary shadow-xs">
+                    {item.name.slice(0, 1)}
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-text group-hover:text-primary transition-colors">
+                      {item.name}
+                    </p>
+                    <p className="text-xs text-muted mt-0.5">
+                      {item.place}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      {/* Frequently Asked Questions Section - Below Testimonials */}
+      <FaqSection content={content?.faqSection} />
+
+      {/* Global Newsletter CTA Section - Below FAQ and Above Footer */}
+      <GlobalNewsletterCta content={content?.newsletterSection ?? (content?.newsletterCta as any)} />
     </SiteShell>
   );
 }

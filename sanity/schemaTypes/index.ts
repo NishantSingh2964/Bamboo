@@ -14,17 +14,19 @@ import {
 } from "./documents/pages";
 import { material, product, productCategory, productReview } from "./documents/product";
 import { siteSettings } from "./documents/settings";
-import { buttonLink, faqItem, featureItem, heroSection, policySection, reelItem, seo, testimonial, valueItem } from "./objects/shared";
+import { buttonLink, categoryCard, faqItem, featureItem, heroSection, newsletterCta, policySection, reelItem, seo, testimonial, valueItem } from "./objects/shared";
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
     seo,
     buttonLink,
     heroSection,
+    newsletterCta,
     featureItem,
     valueItem,
     testimonial,
     reelItem,
+    categoryCard,
     faqItem,
     policySection,
     siteSettings,

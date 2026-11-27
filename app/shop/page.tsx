@@ -19,7 +19,12 @@ const featureStrip = [
   { title: "Fast & Reliable", text: "Shipping" },
 ];
 
-export default async function ShopPage() {
+export default async function ShopPage(props: {
+  searchParams?: Promise<{ category?: string }>;
+}) {
+  const searchParams = props.searchParams ? await props.searchParams : undefined;
+  const initialCategory = typeof searchParams?.category === "string" ? searchParams.category : undefined;
+
   const [content, cmsProducts] = await Promise.all([getShopPageContent(), getAllProducts()]);
   const hero = content?.hero;
   const featureItems = content?.featureStrip?.length
@@ -120,7 +125,7 @@ export default async function ShopPage() {
         </section>
 
         {/* Explore Our Sorts & Products Catalog with Filter Sidebar */}
-        <ShopCatalogView products={catalogProducts} />
+        <ShopCatalogView products={catalogProducts} initialCategory={initialCategory} />
       </main>
       <Footer />
     </>

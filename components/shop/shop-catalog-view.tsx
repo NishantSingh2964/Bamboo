@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import {
   Filter,
@@ -192,11 +192,33 @@ const ITEMS_PER_PAGE = 9;
 
 export function ShopCatalogView({
   products = DEFAULT_SHOP_PRODUCTS,
+  initialCategory,
 }: {
   products?: ShopProduct[];
+  initialCategory?: string;
 }) {
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [selectedCategories, setSelectedCategories] = useState<string[]>(["Home Decor"]);
+  const [selectedCategories, setSelectedCategories] = useState<string[]>(() => {
+    if (initialCategory) {
+      const decoded = decodeURIComponent(initialCategory);
+      const matched = CATEGORIES.find(
+        (c) => c.name.toLowerCase() === decoded.toLowerCase()
+      );
+      return [matched ? matched.name : decoded];
+    }
+    return ["Home Decor"];
+  });
+
+  useEffect(() => {
+    if (initialCategory) {
+      const decoded = decodeURIComponent(initialCategory);
+      const matched = CATEGORIES.find(
+        (c) => c.name.toLowerCase() === decoded.toLowerCase()
+      );
+      setSelectedCategories([matched ? matched.name : decoded]);
+      setCurrentPage(1);
+    }
+  }, [initialCategory]);
   const [maxPrice, setMaxPrice] = useState<number>(5000);
   const [selectedSort, setSelectedSort] = useState<string>("popularity");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");

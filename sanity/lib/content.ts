@@ -80,6 +80,54 @@ export type CmsReelsSection = {
   reels?: CmsReel[];
 };
 
+export type CmsCategoryCard = {
+  name?: string;
+  description?: string;
+  image?: unknown;
+  productCount?: string;
+};
+
+export type CmsCategoriesSection = {
+  eyebrow?: string;
+  heading?: string;
+  description?: string;
+  categories?: CmsCategoryCard[];
+};
+
+export type CmsFaqItem = {
+  question?: string;
+  answer?: string;
+  category?: { title?: string };
+};
+
+export type CmsFaqBox = {
+  title?: string;
+  subtitle?: string;
+  description?: string;
+  buttonLabel?: string;
+  buttonHref?: string;
+};
+
+export type CmsFaqSection = {
+  eyebrow?: string;
+  heading?: string;
+  description?: string;
+  items?: CmsFaqItem[];
+  supportBox?: CmsFaqBox;
+  secondaryBox?: CmsFaqBox;
+};
+
+export type CmsNewsletterCta = {
+  eyebrow?: string;
+  heading?: string;
+  description?: string;
+  image?: unknown;
+  buttonText?: string;
+  placeholder?: string;
+  disclaimer?: string;
+  primaryCta?: CmsButton;
+};
+
 export type HomePageContent = {
   hero?: CmsHero;
   featureStrip?: CmsFeature[];
@@ -87,6 +135,9 @@ export type HomePageContent = {
   testimonials?: CmsTestimonial[];
   newsletterCta?: CmsHero;
   reelsSection?: CmsReelsSection;
+  categoriesSection?: CmsCategoriesSection;
+  faqSection?: CmsFaqSection;
+  newsletterSection?: CmsNewsletterCta;
 };
 
 export type ShopPageContent = {
@@ -152,6 +203,53 @@ export async function getHomePageContent(): Promise<HomePageContent | null> {
               price
             }
           }
+        },
+        categoriesSection{
+          eyebrow,
+          heading,
+          description,
+          categories[]{
+            name,
+            description,
+            image,
+            productCount
+          }
+        },
+        faqSection{
+          eyebrow,
+          heading,
+          description,
+          items[]{
+            question,
+            answer,
+            category->{
+              title
+            }
+          },
+          supportBox{
+            title,
+            subtitle,
+            description,
+            buttonLabel,
+            buttonHref
+          },
+          secondaryBox{
+            title,
+            subtitle,
+            description,
+            buttonLabel,
+            buttonHref
+          }
+        },
+        newsletterSection{
+          eyebrow,
+          heading,
+          description,
+          image,
+          buttonText,
+          placeholder,
+          disclaimer,
+          primaryCta
         }
       }`,
     );

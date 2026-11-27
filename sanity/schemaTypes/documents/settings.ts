@@ -33,6 +33,12 @@ export const siteSettings = defineType({
     defineField({ name: "contactEmail", title: "Contact Email", type: "string" }),
     defineField({ name: "contactPhone", title: "Contact Phone", type: "string" }),
     defineField({ name: "address", title: "Address", type: "text", rows: 3 }),
+    defineField({
+      name: "globalNewsletterCta",
+      title: "Global Newsletter CTA",
+      type: "newsletterCta",
+      description: "Default newsletter CTA component used across the website.",
+    }),
     defineField({ name: "seo", title: "Default SEO", type: "seo" }),
   ],
 });
