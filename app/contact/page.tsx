@@ -101,7 +101,7 @@ export default async function ContactPage() {
     <SiteShell transparentNav>
       <main className="bg-cream">
         {/* ─── 1. HERO SECTION ─── */}
-        <section className="relative -mt-[76px] overflow-hidden bg-cream border-b border-primary/10 min-h-[500px] lg:min-h-[580px] flex items-center">
+        <section className="relative -mt-[76px] overflow-hidden bg-cream border-b border-primary/10 min-h-[520px] lg:min-h-[600px] flex items-center">
           {/* Full Hero Section Background Image */}
           <CmsImageSlot
             image={hero?.image}
