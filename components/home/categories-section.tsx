@@ -57,19 +57,46 @@ export function CategoriesSection({
 }: {
   content?: CmsCategoriesSection;
 }) {
-  const categories: CategoryItem[] = content?.categories?.length
-    ? content.categories.map((c, idx) => {
+  const categories: CategoryItem[] = content?.featuredCategories?.length
+    ? content.featuredCategories.map((c, idx) => {
         const fallback = DEFAULT_CATEGORIES[idx % DEFAULT_CATEGORIES.length];
+        const countLabel = c.productCount
+          ? c.productCount
+          : typeof c.calculatedProductCount === "number" && c.calculatedProductCount > 0
+            ? `${c.calculatedProductCount} ${c.calculatedProductCount === 1 ? "Product" : "Products"}`
+            : fallback.count;
+
         return {
-          name: c.name || fallback.name,
+          name: c.title || fallback.name,
           tagline: c.description || fallback.tagline,
-          count: c.productCount || fallback.count,
-          slug: c.name || fallback.slug,
+          count: countLabel,
+          slug: c.title || fallback.slug,
           icon: fallback.icon,
           image: c.image,
         };
       })
-    : DEFAULT_CATEGORIES;
+    : content?.categories?.length
+      ? content.categories.map((c, idx) => {
+          const fallback = DEFAULT_CATEGORIES[idx % DEFAULT_CATEGORIES.length];
+          return {
+            name: c.name || fallback.name,
+            tagline: c.description || fallback.tagline,
+            count: c.productCount || fallback.count,
+            slug: c.name || fallback.slug,
+            icon: fallback.icon,
+            image: c.image,
+          };
+        })
+      : DEFAULT_CATEGORIES;
+
+  const gridColsClass =
+    categories.length === 2
+      ? "grid-cols-2 lg:grid-cols-2"
+      : categories.length === 3
+        ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-3"
+        : categories.length === 4
+          ? "grid-cols-2 sm:grid-cols-2 lg:grid-cols-4"
+          : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5";
 
   return (
     <Section className="bg-cream border-t border-primary/10">
@@ -99,8 +126,8 @@ export function CategoriesSection({
           </Link>
         </div>
 
-        {/* 5-Column Responsive Category Cards Grid */}
-        <div className="grid gap-5 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+        {/* Responsive Category Cards Grid */}
+        <div className={`grid gap-5 ${gridColsClass}`}>
           {categories.map((category) => {
             const IconComponent = category.icon;
             const targetUrl = `/shop?category=${encodeURIComponent(category.slug)}`;
@@ -109,51 +136,49 @@ export function CategoriesSection({
               <Link
                 key={category.name}
                 href={targetUrl}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-primary/10 bg-white p-3.5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-primary/30"
+                className="group relative flex flex-col justify-end overflow-hidden rounded-xl border border-primary/15 bg-[#f5f1eb] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary/35 aspect-[3/4] min-h-[280px] sm:min-h-[320px]"
               >
-                <div>
-                  {/* Category Image Area */}
-                  <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#f5f1eb]">
-                    {/* Item count badge */}
-                    <span className="absolute left-2.5 top-2.5 z-10 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-semibold text-primary shadow-xs backdrop-blur-xs">
-                      {category.count}
-                    </span>
-
-                    {category.image ? (
-                      <CmsImageSlot
-                        image={category.image}
-                        alt={category.name}
-                        label={`${category.name} image`}
-                        className="h-full w-full rounded-xl border-0"
-                        imageClassName="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                      />
-                    ) : (
-                      <div className="relative flex h-full w-full flex-col items-center justify-center p-4 text-center bg-[linear-gradient(135deg,#f8efe3,#fffaf1_52%,#e3d4bd)] transition-transform duration-500 group-hover:scale-105">
-                        <div className="mb-2 grid h-12 w-12 place-items-center rounded-full bg-white/80 text-primary shadow-xs">
-                          <IconComponent className="h-6 w-6 stroke-[1.5]" />
-                        </div>
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary/70">
-                          {category.name}
-                        </span>
+                {/* Full-Bleed Background Image (No padding, full width & height) */}
+                <div className="absolute inset-0 h-full w-full overflow-hidden">
+                  {category.image ? (
+                    <CmsImageSlot
+                      image={category.image}
+                      alt={category.name}
+                      label={`${category.name} image`}
+                      className="h-full w-full rounded-none border-0"
+                      imageClassName="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="relative flex h-full w-full flex-col items-center justify-center p-4 text-center bg-[linear-gradient(135deg,#f8efe3,#fffaf1_52%,#e3d4bd)] transition-transform duration-700 group-hover:scale-105">
+                      <div className="mb-10 grid h-14 w-14 place-items-center rounded-full bg-white/80 text-primary shadow-xs">
+                        <IconComponent className="h-7 w-7 stroke-[1.5]" />
                       </div>
-                    )}
-                  </div>
-
-                  {/* Category Info */}
-                  <div className="pt-3.5 pb-1">
-                    <h3 className="font-serif text-lg font-medium text-text transition-colors group-hover:text-primary">
-                      {category.name}
-                    </h3>
-                    <p className="mt-1 text-xs text-muted line-clamp-1">
-                      {category.tagline}
-                    </p>
-                  </div>
+                    </div>
+                  )}
                 </div>
 
-                {/* Bottom link indicator */}
-                <div className="mt-3 flex items-center gap-1.5 pt-2 border-t border-primary/5 text-xs font-semibold text-primary">
-                  <span>Shop Collection</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                {/* Bottom Gradient Overlay for Crisp Text Readability */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent pointer-events-none transition-opacity duration-300 group-hover:from-black/90" />
+
+                {/* Top-Left Item Count Badge */}
+                <span className="absolute left-3 top-3 z-10 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-semibold text-primary shadow-xs backdrop-blur-xs">
+                  {category.count}
+                </span>
+
+                {/* Overlaid Lower Text Content */}
+                <div className="relative z-10 p-4 sm:p-5 text-white">
+                  <h3 className="font-serif text-lg sm:text-xl font-normal text-white transition-colors group-hover:text-leaf leading-snug">
+                    {category.name}
+                  </h3>
+                  <p className="mt-1 text-xs text-white/80 line-clamp-1">
+                    {category.tagline}
+                  </p>
+
+                  {/* Bottom Link Indicator */}
+                  <div className="mt-3 flex items-center gap-1.5 pt-2.5 border-t border-white/20 text-xs font-semibold text-white/95 group-hover:text-accent transition-colors">
+                    <span>Shop Collection</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                  </div>
                 </div>
               </Link>
             );

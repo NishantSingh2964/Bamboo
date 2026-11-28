@@ -5,6 +5,9 @@ export type Product = {
   price: string;
   rating: string;
   material: string;
+  image?: string;
+  currentPrice?: number;
+  originalPrice?: number;
 };
 
 export const navItems = [

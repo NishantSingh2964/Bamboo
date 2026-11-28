@@ -13,7 +13,9 @@ import { GlobalNewsletterCta } from "@/components/home/newsletter-cta";
 import { HomeProductCard } from "@/components/home/home-product-card";
 import type { Product } from "@/lib/site-data";
 import { products } from "@/lib/site-data";
-import { getHomePageContent } from "@/sanity/lib/content";
+import { getAllProducts, getHomePageContent } from "@/sanity/lib/content";
+import { urlFor } from "@/sanity/lib/image";
+import type { SanityImageSource } from "@sanity/image-url";
 import { Leaf, ShieldCheck, House, Truck, ArrowRight, Star, CheckCircle2, Quote } from "lucide-react";
 
 export const revalidate = 0;
@@ -55,7 +57,46 @@ const testimonials = [
 ];
 
 export default async function Home() {
-  const content = await getHomePageContent();
+  const [content, cmsProducts] = await Promise.all([
+    getHomePageContent(),
+    getAllProducts(),
+  ]);
+  const featuredProducts: Product[] = cmsProducts?.length
+    ? cmsProducts.slice(0, 4).map((cms, index) => {
+        let image = "";
+        if (cms.cloudinaryImages?.[0]?.url) {
+          image = cms.cloudinaryImages[0].url;
+        } else if (cms.image && typeof cms.image === "object") {
+          try {
+            image = urlFor(cms.image as SanityImageSource).width(800).url();
+          } catch {
+            image = "";
+          }
+        } else if (typeof cms.image === "string" && cms.image) {
+          image = cms.image;
+        }
+
+        const fallback = products[index];
+        const numPrice = typeof cms.price === "number"
+          ? (cms.price < 150 ? Math.round(cms.price * 80) : cms.price)
+          : fallback ? Number(fallback.price.replace(/[^0-9.]/g, "")) * 80 : 799;
+        const compareAtPrice = typeof cms.compareAtPrice === "number"
+          ? (cms.compareAtPrice < 150 ? Math.round(cms.compareAtPrice * 80) : cms.compareAtPrice)
+          : Math.round(numPrice * 1.25);
+
+        return {
+          name: cms.title || fallback?.name || "Bamboo Product",
+          slug: cms.slug?.current || fallback?.slug || `product-${index + 1}`,
+          category: cms.category?.title || fallback?.category || "Home Decor",
+          price: `₹${numPrice}`,
+          rating: "4.8",
+          material: cms.materials?.map((material) => material.title).filter(Boolean).join(" + ") || fallback?.material || "Bamboo",
+          image,
+          currentPrice: numPrice,
+          originalPrice: compareAtPrice,
+        };
+      })
+    : products.slice(0, 4);
   const hero = content?.hero;
   const featureItems = content?.featureStrip?.length
     ? content.featureStrip.map((item) => ({ title: item.title ?? "", text: item.description ?? "" }))
@@ -163,7 +204,7 @@ export default async function Home() {
             </Link>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {products.slice(0, 4).map((product, idx) => (
+            {featuredProducts.map((product, idx) => (
               <HomeProductCard key={product.slug} product={product} index={idx} />
             ))}
           </div>

@@ -7,6 +7,9 @@ export const productCategory = defineType({
   fields: [
     defineField({ name: "title", title: "Title", type: "string", validation: (Rule) => Rule.required() }),
     defineField({ name: "slug", title: "Slug", type: "slug", options: { source: "title" } }),
+    defineField({ name: "description", title: "Short Description / Tagline", type: "string" }),
+    defineField({ name: "image", title: "Category Image", type: "image", options: { hotspot: true } }),
+    defineField({ name: "productCount", title: "Product Count Label (optional, e.g. 24 Products)", type: "string" }),
   ],
 });
 

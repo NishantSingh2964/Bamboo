@@ -7,6 +7,8 @@ export const blogCategory = defineType({
   fields: [
     defineField({ name: "title", title: "Title", type: "string", validation: (Rule) => Rule.required() }),
     defineField({ name: "slug", title: "Slug", type: "slug", options: { source: "title" } }),
+    defineField({ name: "image", title: "Category Image", type: "image", options: { hotspot: true } }),
+    defineField({ name: "description", title: "Description", type: "text", rows: 2 }),
   ],
 });
 

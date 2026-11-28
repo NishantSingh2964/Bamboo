@@ -2,7 +2,7 @@ import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { CmsImageSlot } from "@/components/ui/cms-image-slot";
 import { Container } from "@/components/ui/container";
-import { getAllProducts, getHomePageContent, getShopPageContent } from "@/sanity/lib/content";
+import { getAllProducts, getAllProductCategories, getHomePageContent, getShopPageContent } from "@/sanity/lib/content";
 import { Leaf, ShieldCheck, House, Truck } from "lucide-react";
 import { ShopCatalogView, DEFAULT_SHOP_PRODUCTS, type ShopProduct } from "@/components/shop/shop-catalog-view";
 import { GlobalNewsletterCta } from "@/components/home/newsletter-cta";
@@ -26,11 +26,22 @@ export default async function ShopPage(props: {
   const searchParams = props.searchParams ? await props.searchParams : undefined;
   const initialCategory = typeof searchParams?.category === "string" ? searchParams.category : undefined;
 
-  const [content, homeContent, cmsProducts] = await Promise.all([
+  const [content, homeContent, cmsProducts, cmsCategories] = await Promise.all([
     getShopPageContent(),
     getHomePageContent(),
     getAllProducts(),
+    getAllProductCategories(),
   ]);
+
+  const shopCategories = cmsCategories?.length
+    ? cmsCategories.map((c) => ({
+        name: c.title || "Category",
+        count:
+          typeof c.calculatedProductCount === "number" && c.calculatedProductCount > 0
+            ? c.calculatedProductCount
+            : c.productCount || "New",
+      }))
+    : undefined;
   const hero = content?.hero;
   const featureItems = content?.featureStrip?.length
     ? content.featureStrip.map((item) => ({ title: item.title ?? "", text: item.description ?? "" }))
@@ -38,29 +49,36 @@ export default async function ShopPage(props: {
 
   const catalogProducts: ShopProduct[] = cmsProducts?.length
     ? cmsProducts.map((cms, idx) => {
-        const fallback = DEFAULT_SHOP_PRODUCTS[idx % DEFAULT_SHOP_PRODUCTS.length];
-        const numPrice = typeof cms.price === "number" ? Math.round(cms.price * 80) : fallback.price;
+        const fallback = DEFAULT_SHOP_PRODUCTS[idx % DEFAULT_SHOP_PRODUCTS.length] ?? DEFAULT_SHOP_PRODUCTS[0];
+        const fallbackPrice = fallback?.price ?? 999;
+        const numPrice = typeof cms.price === "number"
+          ? (cms.price < 150 ? Math.round(cms.price * 80) : cms.price)
+          : fallbackPrice;
+        const origPrice = typeof cms.compareAtPrice === "number"
+          ? (cms.compareAtPrice < 150 ? Math.round(cms.compareAtPrice * 80) : cms.compareAtPrice)
+          : Math.round(numPrice * 1.25);
 
-        let imageUrl = fallback.image;
-        if (typeof cms.image === "string" && cms.image) {
-          imageUrl = cms.image;
-        } else if (cms.cloudinaryImages?.[0]?.url) {
+        // Resolve image URL — Sanity images are objects (not strings)
+        let imageUrl: string = fallback?.image ?? "";
+        if (cms.cloudinaryImages?.[0]?.url) {
           imageUrl = cms.cloudinaryImages[0].url;
-        } else if (cms.image) {
+        } else if (cms.image && typeof cms.image === "object") {
           try {
             imageUrl = urlFor(cms.image as SanityImageSource).width(800).url();
           } catch {
-            imageUrl = fallback.image;
+            imageUrl = fallback?.image ?? "";
           }
+        } else if (typeof cms.image === "string" && cms.image) {
+          imageUrl = cms.image;
         }
 
         return {
           id: cms.slug?.current || `cms-${idx}`,
-          name: cms.title || fallback.name,
-          slug: cms.slug?.current || fallback.slug,
-          category: (cms.category?.title as any) || fallback.category,
+          name: cms.title || fallback?.name || "Product",
+          slug: cms.slug?.current || fallback?.slug || `product-${idx}`,
+          category: (cms.category?.title as string) || fallback?.category || "Home Decor",
           price: numPrice,
-          originalPrice: Math.round(numPrice * 1.25),
+          originalPrice: origPrice,
           rating: 4.8,
           reviewsCount: "1.2k reviews",
           isBestSeller: idx === 0 || idx === 4,
@@ -130,7 +148,7 @@ export default async function ShopPage(props: {
         </section>
 
         {/* Explore Our Sorts & Products Catalog with Filter Sidebar */}
-        <ShopCatalogView products={catalogProducts} initialCategory={initialCategory} />
+        <ShopCatalogView products={catalogProducts} categories={shopCategories} initialCategory={initialCategory} />
 
         {/* Global Newsletter CTA Section - Uses the exact same newsletter from Home Page */}
         <GlobalNewsletterCta content={homeContent?.newsletterSection ?? (homeContent?.newsletterCta as any)} />

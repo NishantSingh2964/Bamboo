@@ -54,8 +54,16 @@ export type CmsBlogPost = {
   publishedAt?: string;
   excerpt?: string;
   mainImage?: unknown;
-  category?: { title?: string };
+  category?: { title?: string; slug?: { current?: string }; image?: unknown };
   author?: { name?: string; image?: unknown };
+};
+
+export type CmsBlogCategory = {
+  _id?: string;
+  title?: string;
+  slug?: { current?: string };
+  image?: unknown;
+  description?: string;
 };
 
 export type CmsReel = {
@@ -81,6 +89,16 @@ export type CmsReelsSection = {
   reels?: CmsReel[];
 };
 
+export type CmsProductCategory = {
+  _id?: string;
+  title?: string;
+  slug?: { current?: string };
+  description?: string;
+  image?: unknown;
+  productCount?: string;
+  calculatedProductCount?: number;
+};
+
 export type CmsCategoryCard = {
   name?: string;
   description?: string;
@@ -92,6 +110,7 @@ export type CmsCategoriesSection = {
   eyebrow?: string;
   heading?: string;
   description?: string;
+  featuredCategories?: CmsProductCategory[];
   categories?: CmsCategoryCard[];
 };
 
@@ -218,17 +237,40 @@ export type ProductDetailSettings = {
   promiseText?: string;
 };
 
+export type CmsSocialLink = {
+  platform?: string;
+  url?: string;
+  handle?: string;
+  iconImage?: unknown;
+};
+
 export type ContactPageContent = {
   hero?: CmsHero;
+  featureStrip?: CmsFeature[];
   formEyebrow?: string;
   formTitle?: string;
   formIntro?: string;
   detailsEyebrow?: string;
   detailsTitle?: string;
   email?: string;
+  emailNote?: string;
   phone?: string;
+  phoneNote?: string;
   address?: string;
+  addressNote?: string;
+  hours?: string;
+  hoursNote?: string;
+  mapEmbedUrl?: string;
+  socialLinks?: CmsSocialLink[];
   studioCta?: CmsHero;
+};
+
+export type JournalPageContent = {
+  hero?: CmsHero;
+  heading?: string;
+  description?: string;
+  image?: unknown;
+  featuredPost?: CmsBlogPost;
 };
 
 export async function getHomePageContent(): Promise<HomePageContent | null> {
@@ -264,6 +306,15 @@ export async function getHomePageContent(): Promise<HomePageContent | null> {
           eyebrow,
           heading,
           description,
+          featuredCategories[]->{
+            _id,
+            title,
+            slug,
+            description,
+            image,
+            productCount,
+            "calculatedProductCount": count(*[_type == "product" && references(^._id)])
+          },
           categories[]{
             name,
             description,
@@ -427,20 +478,79 @@ export async function getContactPageContent(): Promise<ContactPageContent | null
     return await client.fetch<ContactPageContent | null>(
       `*[_type == "contactPage"] | order(_updatedAt desc)[0]{
         hero,
+        featureStrip,
         formEyebrow,
         formTitle,
         formIntro,
         detailsEyebrow,
         detailsTitle,
         email,
+        emailNote,
         phone,
+        phoneNote,
         address,
+        addressNote,
+        hours,
+        hoursNote,
+        mapEmbedUrl,
+        socialLinks[]{
+          platform,
+          url,
+          handle,
+          iconImage
+        },
         studioCta
       }`,
     );
   } catch (error) {
     console.warn("Sanity fetch error (contactPage):", error);
     return null;
+  }
+}
+
+export async function getJournalPageContent(): Promise<JournalPageContent | null> {
+  try {
+    return await client.fetch<JournalPageContent | null>(
+      `*[_type == "journalPage"] | order(_updatedAt desc)[0]{
+        hero,
+        heading,
+        description,
+        image,
+        featuredPost->{
+          _id,
+          title,
+          slug,
+          publishedAt,
+          excerpt,
+          mainImage,
+          category->{title},
+          author->{name, image}
+        }
+      }`,
+    );
+  } catch (error) {
+    console.warn("Sanity fetch error (journalPage):", error);
+    return null;
+  }
+}
+
+export async function getAllProductCategories(): Promise<CmsProductCategory[]> {
+  try {
+    const res = await client.fetch<CmsProductCategory[] | null>(
+      `*[_type == "productCategory"] | order(title asc){
+        _id,
+        title,
+        slug,
+        description,
+        image,
+        productCount,
+        "calculatedProductCount": count(*[_type == "product" && references(^._id)])
+      }`,
+    );
+    return res ?? [];
+  } catch (error) {
+    console.warn("Sanity fetch error (getAllProductCategories):", error);
+    return [];
   }
 }
 
@@ -504,14 +614,36 @@ export async function getBlogPosts(): Promise<CmsBlogPost[]> {
         slug,
         publishedAt,
         excerpt,
-        mainImage,
-        category->{title},
+        "mainImage": coalesce(heroImage, mainImage),
+        category->{
+          title,
+          slug,
+          image
+        },
         author->{name, image}
       }`,
     );
     return res ?? [];
   } catch (error) {
     console.warn("Sanity fetch error (getBlogPosts):", error);
+    return [];
+  }
+}
+
+export async function getBlogCategories(): Promise<CmsBlogCategory[]> {
+  try {
+    const res = await client.fetch<CmsBlogCategory[] | null>(
+      `*[_type == "blogCategory"] | order(title asc){
+        _id,
+        title,
+        slug,
+        image,
+        description
+      }`,
+    );
+    return res ?? [];
+  } catch (error) {
+    console.warn("Sanity fetch error (getBlogCategories):", error);
     return [];
   }
 }

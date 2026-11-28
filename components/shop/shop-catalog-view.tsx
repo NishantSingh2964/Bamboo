@@ -172,13 +172,13 @@ export const DEFAULT_SHOP_PRODUCTS: ShopProduct[] = [
   },
 ];
 
-const CATEGORIES = [
+const DEFAULT_CATEGORIES = [
   { name: "Home Decor", count: 24 },
   { name: "Kitchen", count: 18 },
   { name: "Lifestyle", count: 12 },
   { name: "Accessories", count: 10 },
   { name: "Outdoor", count: 8 },
-] as const;
+];
 
 const SORT_OPTIONS = [
   { label: "Popularity", value: "popularity" },
@@ -192,33 +192,36 @@ const ITEMS_PER_PAGE = 9;
 
 export function ShopCatalogView({
   products = DEFAULT_SHOP_PRODUCTS,
+  categories = DEFAULT_CATEGORIES,
   initialCategory,
 }: {
   products?: ShopProduct[];
+  categories?: Array<{ name: string; count: number | string }>;
   initialCategory?: string;
 }) {
+  const activeCategories = categories?.length ? categories : DEFAULT_CATEGORIES;
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedCategories, setSelectedCategories] = useState<string[]>(() => {
     if (initialCategory) {
       const decoded = decodeURIComponent(initialCategory);
-      const matched = CATEGORIES.find(
+      const matched = activeCategories.find(
         (c) => c.name.toLowerCase() === decoded.toLowerCase()
       );
       return [matched ? matched.name : decoded];
     }
-    return ["Home Decor"];
+    return [];
   });
 
   useEffect(() => {
     if (initialCategory) {
       const decoded = decodeURIComponent(initialCategory);
-      const matched = CATEGORIES.find(
+      const matched = activeCategories.find(
         (c) => c.name.toLowerCase() === decoded.toLowerCase()
       );
       setSelectedCategories([matched ? matched.name : decoded]);
       setCurrentPage(1);
     }
-  }, [initialCategory]);
+  }, [initialCategory, activeCategories]);
   const [maxPrice, setMaxPrice] = useState<number>(5000);
   const [selectedSort, setSelectedSort] = useState<string>("popularity");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
@@ -367,7 +370,31 @@ export function ShopCatalogView({
 
               {isCategoryOpen && (
                 <div className="mt-4 space-y-3">
-                  {CATEGORIES.map((cat) => {
+                  {/* "All" Option - Selected by default */}
+                  <label className="group flex cursor-pointer items-center justify-between text-sm text-text/80 hover:text-primary transition-colors select-none">
+                    <span className="flex items-center gap-3">
+                      <input
+                        type="checkbox"
+                        checked={selectedCategories.length === 0}
+                        onChange={() => {
+                          setSelectedCategories([]);
+                          setCurrentPage(1);
+                        }}
+                        className="h-4 w-4 rounded border-primary/30 accent-primary text-primary focus:ring-primary/20"
+                      />
+                      <span
+                        className={cn(
+                          "font-medium",
+                          selectedCategories.length === 0 && "text-text font-semibold"
+                        )}
+                      >
+                        All
+                      </span>
+                    </span>
+                    <span className="text-xs text-muted">({products.length})</span>
+                  </label>
+
+                  {activeCategories.map((cat) => {
                     const isChecked = selectedCategories.includes(cat.name);
                     return (
                       <label

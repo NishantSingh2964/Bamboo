@@ -25,10 +25,15 @@ export function HomeProductCard({
   const [isLiked, setIsLiked] = useState(false);
   const [isAdded, setIsAdded] = useState(false);
 
-  const priceData = INR_PRICES[product.slug] || {
-    current: 799,
-    original: 999,
-  };
+  const priceData = typeof product.currentPrice === "number"
+    ? {
+        current: product.currentPrice,
+        original: product.originalPrice ?? Math.round(product.currentPrice * 1.25),
+      }
+    : (INR_PRICES[product.slug] || {
+        current: 799,
+        original: 999,
+      });
 
   const isBestSeller = index === 0 || index === 2;
   const reviewsCount = 98 - index * 6;
