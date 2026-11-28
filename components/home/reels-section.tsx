@@ -170,9 +170,10 @@ export function ReelsSection({ content }: { content?: CmsReelsSection | null }) 
           {/* Section Header */}
           <div className="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-primary">
-                {content?.eyebrow ?? "Watch & Shop"}
-              </p>
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-leaf px-3.5 py-1 text-xs font-bold uppercase tracking-[0.2em] text-primary shadow-2xs border border-primary/15">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                <span>{content?.eyebrow ?? "Watch & Shop"}</span>
+              </div>
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-text">
                 {content?.heading ?? "Moments in Motion"}
               </h2>

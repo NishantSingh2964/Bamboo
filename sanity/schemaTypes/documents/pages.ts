@@ -212,8 +212,117 @@ export const aboutPage = defineType({
     defineField({ name: "hero", title: "Hero", type: "heroSection" }),
     defineField({ name: "featureStrip", title: "Feature Strip", type: "array", of: [{ type: "featureItem" }] }),
     defineField({ name: "storySection", title: "Our Story Section", type: "heroSection" }),
+    defineField({
+      name: "timelineSection",
+      title: "Timeline / Brand Journey (Bamboo Stalk & Leaf)",
+      type: "object",
+      fields: [
+        defineField({ name: "eyebrow", title: "Eyebrow", type: "string", initialValue: "Our Journey" }),
+        defineField({ name: "heading", title: "Heading", type: "string", initialValue: "Growing Like Bamboo: Our Story in Motion" }),
+        defineField({ name: "description", title: "Description", type: "text", rows: 3 }),
+        defineField({
+          name: "milestones",
+          title: "Milestone Story Cards",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                defineField({ name: "year", title: "Year (e.g. 2021, 2022)", type: "string" }),
+                defineField({ name: "title", title: "Milestone Title", type: "string" }),
+                defineField({ name: "description", title: "Story / Description", type: "text", rows: 3 }),
+                defineField({ name: "tag", title: "Achievement Tag (e.g. 100% Plastic-Free)", type: "string" }),
+              ],
+            },
+          ],
+        }),
+      ],
+    }),
+    defineField({
+      name: "creatorsSection",
+      title: "Helping Creators Directly Section",
+      type: "object",
+      fields: [
+        defineField({ name: "eyebrow", title: "Eyebrow", type: "string", initialValue: "Empowering Creators Directly" }),
+        defineField({ name: "heading", title: "Heading", type: "string", initialValue: "Crafted by Hands. Empowering Our Creators." }),
+        defineField({ name: "description", title: "Description", type: "text", rows: 3 }),
+        defineField({
+          name: "mainImage",
+          title: "Main Featured Image (Large Left)",
+          type: "object",
+          fields: [
+            defineField({ name: "image", title: "Image", type: "image", options: { hotspot: true } }),
+            defineField({ name: "tag", title: "Tag / Badge", type: "string", initialValue: "Master Weavers" }),
+            defineField({ name: "title", title: "Title", type: "string", initialValue: "Centuries of Heritage, Reimagined for Today" }),
+            defineField({ name: "description", title: "Description", type: "text", rows: 2 }),
+          ],
+        }),
+        defineField({
+          name: "secondaryImageTop",
+          title: "Secondary Image Top (Right)",
+          type: "object",
+          fields: [
+            defineField({ name: "image", title: "Image", type: "image", options: { hotspot: true } }),
+            defineField({ name: "tag", title: "Tag / Badge", type: "string", initialValue: "100% Direct Trade" }),
+            defineField({ name: "title", title: "Title", type: "string", initialValue: "Ethical Compensation, Zero Intermediaries" }),
+            defineField({ name: "description", title: "Description", type: "text", rows: 2 }),
+          ],
+        }),
+        defineField({
+          name: "secondaryImageBottom",
+          title: "Secondary Image Bottom (Right)",
+          type: "object",
+          fields: [
+            defineField({ name: "image", title: "Image", type: "image", options: { hotspot: true } }),
+            defineField({ name: "tag", title: "Tag / Badge", type: "string", initialValue: "Community Growth" }),
+            defineField({ name: "title", title: "Title", type: "string", initialValue: "Investing in Craft Village Ecosystems" }),
+            defineField({ name: "description", title: "Description", type: "text", rows: 2 }),
+          ],
+        }),
+        defineField({
+          name: "stats",
+          title: "Impact Metric Pills",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              fields: [
+                defineField({ name: "value", title: "Stat Value (e.g. 100%, 70+)", type: "string" }),
+                defineField({ name: "label", title: "Stat Label", type: "string" }),
+              ],
+            },
+          ],
+        }),
+        defineField({
+          name: "bottomBanner",
+          title: "Bottom Call-To-Action Card",
+          type: "object",
+          fields: [
+            defineField({ name: "heading", title: "Heading", type: "string", initialValue: "Every piece you bring home supports a family of makers." }),
+            defineField({ name: "description", title: "Description", type: "text", rows: 2, initialValue: "Choose conscious homeware that brings lasting natural calm while honoring ethical craftsmanship." }),
+            defineField({ name: "buttonLabel", title: "Button Label", type: "string", initialValue: "Explore Artisan Creations" }),
+            defineField({ name: "buttonHref", title: "Button Link", type: "string", initialValue: "/shop" }),
+          ],
+        }),
+      ],
+    }),
     defineField({ name: "valuesIntro", title: "Values Intro Copy", type: "text", rows: 3 }),
     defineField({ name: "values", title: "Values", type: "array", of: [{ type: "valueItem" }] }),
+    defineField({
+      name: "teamSection",
+      title: "Know Our Team Section",
+      type: "object",
+      fields: [
+        defineField({ name: "eyebrow", title: "Eyebrow", type: "string", initialValue: "Know Our Team" }),
+        defineField({ name: "heading", title: "Heading", type: "string", initialValue: "The people behind every piece." }),
+        defineField({ name: "description", title: "Description", type: "text", rows: 3 }),
+        defineField({ name: "videoUrl", title: "YouTube Video URL", type: "string", initialValue: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" }),
+        defineField({ name: "founderName", title: "Founder Name", type: "string", initialValue: "Nishant Singh" }),
+        defineField({ name: "founderTitle", title: "Founder Title / Role", type: "string", initialValue: "Founder & Creative Director" }),
+        defineField({ name: "founderBio", title: "Founder Bio / Quote", type: "text", rows: 4 }),
+        defineField({ name: "founderImage", title: "Founder Image", type: "image", options: { hotspot: true } }),
+      ],
+    }),
     defineField({ name: "journeyCta", title: "Join Our Journey CTA", type: "heroSection" }),
     defineField({ name: "seo", title: "SEO", type: "seo" }),
   ],

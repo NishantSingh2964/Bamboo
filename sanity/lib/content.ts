@@ -28,6 +28,7 @@ export type CmsTestimonial = {
 export type CmsValue = {
   title?: string;
   description?: string;
+  image?: unknown;
 };
 
 export type CmsProduct = {
@@ -144,14 +145,69 @@ export type ShopPageContent = {
   hero?: CmsHero;
   featureStrip?: CmsFeature[];
   resultsLabel?: string;
+  newsletterSection?: CmsNewsletterCta;
+};
+
+export type CmsCreatorImageItem = {
+  image?: unknown;
+  tag?: string;
+  title?: string;
+  description?: string;
+};
+
+export type CmsCreatorsSection = {
+  eyebrow?: string;
+  heading?: string;
+  description?: string;
+  mainImage?: CmsCreatorImageItem;
+  secondaryImageTop?: CmsCreatorImageItem;
+  secondaryImageBottom?: CmsCreatorImageItem;
+  stats?: Array<{
+    value?: string;
+    label?: string;
+  }>;
+  bottomBanner?: {
+    heading?: string;
+    description?: string;
+    buttonLabel?: string;
+    buttonHref?: string;
+  };
+};
+
+export type CmsMilestoneItem = {
+  year?: string;
+  title?: string;
+  description?: string;
+  tag?: string;
+};
+
+export type CmsTimelineSection = {
+  eyebrow?: string;
+  heading?: string;
+  description?: string;
+  milestones?: CmsMilestoneItem[];
+};
+
+export type CmsTeamSection = {
+  eyebrow?: string;
+  heading?: string;
+  description?: string;
+  videoUrl?: string;
+  founderName?: string;
+  founderTitle?: string;
+  founderBio?: string;
+  founderImage?: unknown;
 };
 
 export type AboutPageContent = {
   hero?: CmsHero;
   featureStrip?: CmsFeature[];
   storySection?: CmsHero;
+  timelineSection?: CmsTimelineSection;
+  creatorsSection?: CmsCreatorsSection;
   valuesIntro?: string;
   values?: CmsValue[];
+  teamSection?: CmsTeamSection;
   journeyCta?: CmsHero;
 };
 
@@ -281,8 +337,66 @@ export async function getAboutPageContent(): Promise<AboutPageContent | null> {
         hero,
         featureStrip,
         storySection,
+        timelineSection{
+          eyebrow,
+          heading,
+          description,
+          milestones[]{
+            year,
+            title,
+            description,
+            tag
+          }
+        },
+        creatorsSection{
+          eyebrow,
+          heading,
+          description,
+          mainImage{
+            image,
+            tag,
+            title,
+            description
+          },
+          secondaryImageTop{
+            image,
+            tag,
+            title,
+            description
+          },
+          secondaryImageBottom{
+            image,
+            tag,
+            title,
+            description
+          },
+          stats[]{
+            value,
+            label
+          },
+          bottomBanner{
+            heading,
+            description,
+            buttonLabel,
+            buttonHref
+          }
+        },
         valuesIntro,
-        values,
+        values[]{
+          title,
+          description,
+          image
+        },
+        teamSection{
+          eyebrow,
+          heading,
+          description,
+          videoUrl,
+          founderName,
+          founderTitle,
+          founderBio,
+          founderImage
+        },
         journeyCta
       }`,
     );

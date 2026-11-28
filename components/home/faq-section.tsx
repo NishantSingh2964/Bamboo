@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ChevronDown, MessageCircle, ArrowRight, HelpCircle, Sparkles, Package } from "lucide-react";
+import { ChevronDown, MessageCircle, ArrowRight, Package } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { cn } from "@/lib/utils";
@@ -91,7 +91,7 @@ export function FaqSection({
                 "Everything you need to know about our handcrafted bamboo homeware, conscious materials, orders and care."}
             </p>
 
-            {/* Left Column Support Card */}
+            {/* Left Column Support Card — Have more questions? */}
             <div className="mt-8 rounded-2xl border border-primary/15 bg-white p-6 shadow-xs">
               <div className="flex items-center gap-3 text-primary">
                 <div className="grid h-10 w-10 place-items-center rounded-xl bg-leaf text-primary">
@@ -120,9 +120,47 @@ export function FaqSection({
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
+
+            {/* Left Column Secondary Card — Need help with orders or care? */}
+            <div className="mt-4 rounded-2xl border border-primary/15 bg-white p-6 shadow-xs">
+              <div className="flex items-center gap-3 text-primary">
+                <div className="grid h-10 w-10 place-items-center rounded-xl bg-leaf text-primary">
+                  <Package className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold text-text">
+                    {content?.secondaryBox?.title ?? "Need help with orders or care?"}
+                  </h3>
+                  <p className="text-xs text-muted">
+                    {content?.secondaryBox?.subtitle ?? "Hassle-free 14-day returns & care guides"}
+                  </p>
+                </div>
+              </div>
+
+              <p className="mt-3 text-xs leading-6 text-muted/90">
+                {content?.secondaryBox?.description ??
+                  "Learn how to care for your bamboo essentials, check delivery schedules, or initiate an exchange easily."}
+              </p>
+
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <Link
+                  href={content?.secondaryBox?.buttonHref ?? "/journal"}
+                  className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-primary/90"
+                >
+                  <span>{content?.secondaryBox?.buttonLabel ?? "Read Care Guide"}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link
+                  href="/shipping-returns"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-text hover:text-primary transition-colors"
+                >
+                  <span>Shipping & Returns →</span>
+                </Link>
+              </div>
+            </div>
           </div>
 
-          {/* Right Column: Interactive Accordion + Matching Secondary Box */}
+          {/* Right Column: Interactive Accordions only */}
           <div className="space-y-3.5">
             {faqItems.map((item, idx) => {
               const isOpen = openIndex === idx;
@@ -175,44 +213,6 @@ export function FaqSection({
                 </div>
               );
             })}
-
-            {/* Right side box matching "Have more questions?" box */}
-            <div className="mt-6 rounded-2xl border border-primary/15 bg-white p-6 shadow-xs">
-              <div className="flex items-center gap-3 text-primary">
-                <div className="grid h-10 w-10 place-items-center rounded-xl bg-leaf text-primary">
-                  <Package className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-semibold text-text">
-                    {content?.secondaryBox?.title ?? "Need help with orders or care?"}
-                  </h3>
-                  <p className="text-xs text-muted">
-                    {content?.secondaryBox?.subtitle ?? "Hassle-free 14-day returns & care guides"}
-                  </p>
-                </div>
-              </div>
-
-              <p className="mt-3 text-xs leading-6 text-muted/90">
-                {content?.secondaryBox?.description ??
-                  "Learn how to care for your bamboo essentials, check delivery schedules, or initiate an exchange easily."}
-              </p>
-
-              <div className="mt-4 flex flex-wrap items-center gap-3">
-                <Link
-                  href={content?.secondaryBox?.buttonHref ?? "/journal"}
-                  className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-primary/90"
-                >
-                  <span>{content?.secondaryBox?.buttonLabel ?? "Read Care Guide"}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-                <Link
-                  href="/shipping-returns"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-text hover:text-primary transition-colors"
-                >
-                  <span>Shipping & Returns →</span>
-                </Link>
-              </div>
-            </div>
           </div>
         </div>
       </Container>

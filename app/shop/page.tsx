@@ -2,9 +2,10 @@ import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { CmsImageSlot } from "@/components/ui/cms-image-slot";
 import { Container } from "@/components/ui/container";
-import { getAllProducts, getShopPageContent } from "@/sanity/lib/content";
+import { getAllProducts, getHomePageContent, getShopPageContent } from "@/sanity/lib/content";
 import { Leaf, ShieldCheck, House, Truck } from "lucide-react";
 import { ShopCatalogView, DEFAULT_SHOP_PRODUCTS, type ShopProduct } from "@/components/shop/shop-catalog-view";
+import { GlobalNewsletterCta } from "@/components/home/newsletter-cta";
 import { urlFor } from "@/sanity/lib/image";
 import type { SanityImageSource } from "@sanity/image-url";
 
@@ -25,7 +26,11 @@ export default async function ShopPage(props: {
   const searchParams = props.searchParams ? await props.searchParams : undefined;
   const initialCategory = typeof searchParams?.category === "string" ? searchParams.category : undefined;
 
-  const [content, cmsProducts] = await Promise.all([getShopPageContent(), getAllProducts()]);
+  const [content, homeContent, cmsProducts] = await Promise.all([
+    getShopPageContent(),
+    getHomePageContent(),
+    getAllProducts(),
+  ]);
   const hero = content?.hero;
   const featureItems = content?.featureStrip?.length
     ? content.featureStrip.map((item) => ({ title: item.title ?? "", text: item.description ?? "" }))
@@ -126,6 +131,9 @@ export default async function ShopPage(props: {
 
         {/* Explore Our Sorts & Products Catalog with Filter Sidebar */}
         <ShopCatalogView products={catalogProducts} initialCategory={initialCategory} />
+
+        {/* Global Newsletter CTA Section - Uses the exact same newsletter from Home Page */}
+        <GlobalNewsletterCta content={homeContent?.newsletterSection ?? (homeContent?.newsletterCta as any)} />
       </main>
       <Footer />
     </>

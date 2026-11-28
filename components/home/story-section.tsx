@@ -30,13 +30,13 @@ export function StorySection({
   return (
     <section className="bg-cream py-16 sm:py-24 border-y border-primary/10">
       <Container>
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid items-stretch gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Left Column: Visual Presentation with Floating Badges */}
-          <div className="relative group">
+          <div className="relative group self-stretch">
             {/* Ambient subtle back glow */}
             <div className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-leaf/80 via-primary/5 to-transparent blur-xl pointer-events-none opacity-70 group-hover:opacity-100 transition-opacity" />
 
-            <div className="relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3] w-full overflow-hidden rounded-3xl border border-primary/15 bg-primary/10 shadow-xl">
+            <div className="relative h-full min-h-[380px] w-full overflow-hidden rounded-3xl border border-primary/15 bg-primary/10 shadow-xl">
               {/* Floating Top Badge */}
               <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-primary shadow-sm backdrop-blur-md border border-primary/15">
                 <Sparkles className="h-3.5 w-3.5 text-accent" />
@@ -63,7 +63,7 @@ export function StorySection({
           </div>
 
           {/* Right Column: Editorial Text + Everyday Utility Highlights + CTA to Our Story */}
-          <div className="flex flex-col justify-center">
+          <div className="flex flex-col justify-center self-stretch">
             {/* Eyebrow Badge */}
             <div className="mb-3 inline-flex items-center gap-2 self-start rounded-full bg-leaf px-3.5 py-1 text-xs font-bold uppercase tracking-[0.2em] text-primary shadow-2xs border border-primary/15">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />

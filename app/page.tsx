@@ -142,9 +142,10 @@ export default async function Home() {
           {/* Section Header matching site-wide typography & layout */}
           <div className="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-primary">
-                Our Products
-              </p>
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-leaf px-3.5 py-1 text-xs font-bold uppercase tracking-[0.2em] text-primary shadow-2xs border border-primary/15">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                <span>Our Products</span>
+              </div>
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-text">
                 The soothing feeling of bamboo
               </h2>
@@ -210,9 +211,10 @@ export default async function Home() {
           {/* Section header with trust score badge */}
           <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-primary">
-                Testimonials
-              </p>
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-leaf px-3.5 py-1 text-xs font-bold uppercase tracking-[0.2em] text-primary shadow-2xs border border-primary/15">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                <span>Testimonials</span>
+              </div>
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-text">
                 What our customers say
               </h2>

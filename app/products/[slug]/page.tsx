@@ -7,7 +7,8 @@ import { Container } from "@/components/ui/container";
 import { MediaPlaceholder } from "@/components/ui/media-placeholder";
 import type { Product } from "@/lib/site-data";
 import { products } from "@/lib/site-data";
-import { getProductBySlug, getProductDetailSettings, type CmsProduct } from "@/sanity/lib/content";
+import { getProductBySlug, getProductDetailSettings, getHomePageContent, type CmsProduct } from "@/sanity/lib/content";
+import { GlobalNewsletterCta } from "@/components/home/newsletter-cta";
 import { Leaf, ShieldCheck, Home, Truck, ArrowRight } from "lucide-react";
 
 export const revalidate = 0;
@@ -85,7 +86,11 @@ function cmsProductToCard(product: CmsProduct, fallback: Product): Product & { i
 
 export default async function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [cmsProduct, settings] = await Promise.all([getProductBySlug(slug), getProductDetailSettings()]);
+  const [cmsProduct, settings, homeContent] = await Promise.all([
+    getProductBySlug(slug),
+    getProductDetailSettings(),
+    getHomePageContent(),
+  ]);
   const product = cmsProductToCard(cmsProduct ?? {}, { ...products[0], price: "$20.00" });
   const related = cmsProduct?.relatedProducts?.length
     ? cmsProduct.relatedProducts.map((item, index) => cmsProductToCard(item, products[index + 1] ?? products[0]))
@@ -297,6 +302,9 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             </div>
           </Container>
         </section>
+
+        {/* Global Newsletter CTA Section - Uses the exact same newsletter from Home Page */}
+        <GlobalNewsletterCta content={homeContent?.newsletterSection ?? (homeContent?.newsletterCta as any)} />
       </main>
       <Footer />
     </>

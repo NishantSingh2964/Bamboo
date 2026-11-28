@@ -60,6 +60,12 @@ export const valueItem = defineType({
     defineField({ name: "title", title: "Title", type: "string", validation: (Rule) => Rule.required() }),
     defineField({ name: "description", title: "Description", type: "text", rows: 3 }),
     defineField({ name: "iconName", title: "Icon Name", type: "string" }),
+    defineField({
+      name: "image",
+      title: "Value Image",
+      type: "image",
+      options: { hotspot: true },
+    }),
   ],
 });
 

@@ -2,8 +2,12 @@ import { SiteShell } from "@/components/layout/site-shell";
 import { Button } from "@/components/ui/button";
 import { CmsImageSlot } from "@/components/ui/cms-image-slot";
 import { Container } from "@/components/ui/container";
-import { getAboutPageContent } from "@/sanity/lib/content";
-import { Leaf, ShieldCheck, Home, Truck, ArrowRight } from "lucide-react";
+import { BrandJourney } from "@/components/about/brand-journey";
+import { BrandValues } from "@/components/about/brand-values";
+import { CreatorsSection } from "@/components/about/creators-section";
+import { TeamSection } from "@/components/about/team-section";
+import { getAboutPageContent, getHomePageContent } from "@/sanity/lib/content";
+import { Leaf, ShieldCheck, Home, Truck, ArrowRight, CheckCircle2 } from "lucide-react";
 
 export const revalidate = 0;
 
@@ -36,7 +40,10 @@ const values = [
 ];
 
 export default async function AboutPage() {
-  const content = await getAboutPageContent();
+  const [content, homeContent] = await Promise.all([
+    getAboutPageContent(),
+    getHomePageContent(),
+  ]);
   const hero = content?.hero;
   const featureItems = content?.featureStrip?.length
     ? content.featureStrip.map((item) => ({ title: item.title ?? "", text: item.description ?? "" }))
@@ -46,6 +53,7 @@ export default async function AboutPage() {
     ? content.values.map((item) => ({ title: item.title ?? "", text: item.description ?? "" }))
     : values;
   const journey = content?.journeyCta;
+  const homeCta = homeContent?.newsletterCta;
 
   return (
     <SiteShell transparentNav>
@@ -106,80 +114,137 @@ export default async function AboutPage() {
           </Container>
         </section>
 
-        <section className="py-16">
-          <Container className="grid gap-14 lg:grid-cols-[0.78fr_1.22fr] lg:items-center">
-            <div>
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-primary">Our Story</p>
+        <section className="py-16 sm:py-24 border-b border-primary/10">
+          <Container className="grid items-stretch gap-12 lg:grid-cols-2 lg:gap-16">
+            {/* Left Column: Rich Editorial Story + Highlights + CTA */}
+            <div className="flex flex-col justify-center">
+              {/* Eyebrow Badge matching standard */}
+              <div className="mb-3 inline-flex items-center gap-2 self-start rounded-full bg-leaf px-3.5 py-1 text-xs font-bold uppercase tracking-[0.2em] text-primary shadow-2xs border border-primary/15">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                <span>{story?.eyebrow ?? "Our Story"}</span>
+              </div>
+
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-text">
                 {story?.heading ?? "From a simple idea to a sustainable home."}
               </h2>
+
               <div className="mt-6 space-y-4 text-sm sm:text-base leading-7 text-muted">
                 <p>
                   {story?.description ??
-                    "VANA was born from a simple belief, that small changes make a big difference. We set out to create beautiful, functional home essentials made from bamboo, a renewable and versatile material that helps reduce our environmental footprint."}
+                    "VANA was born from a simple belief: that small, mindful changes in our daily spaces create a lasting impact for our planet. We set out to rethink everyday homeware—crafting functional essentials that combine organic warmth, timeless design, and an enduring commitment to sustainable living."}
+                </p>
+                <p>
+                  Rooted in conscious minimalism, every piece is thoughtfully crafted from rapidly renewable bamboo. We partner with skilled artisans to honor traditional craftsmanship while ensuring 100% food-safe finishes, zero harmful toxins, and plastic-free packaging from workshop to your doorstep.
                 </p>
               </div>
-            </div>
-            <CmsImageSlot
-              image={story?.image}
-              alt={story?.heading ?? "Our Story"}
-              label="Story image from CMS"
-              className="min-h-[380px] rounded-md border-0 bg-[linear-gradient(135deg,#234729,#4b7b41_45%,#afc879)] text-white/75"
-            />
-          </Container>
-        </section>
 
-        <section className="pb-16">
-          <Container>
-            <div className="grid gap-10 lg:grid-cols-[0.72fr_1fr] lg:items-end">
-              <div>
-                <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-primary">Our Values</p>
-                <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-text">
-                  The principles that guide us.
-                </h2>
+              {/* Three Impact Highlights */}
+              <div className="mt-8 grid gap-3 sm:grid-cols-3 pt-6 border-t border-primary/10">
+                <div className="rounded-2xl border border-primary/10 bg-white/70 p-3.5 shadow-2xs">
+                  <div className="flex items-center gap-2 text-primary font-semibold text-xs">
+                    <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
+                    <span>Renewable</span>
+                  </div>
+                  <p className="mt-1 text-[11px] text-muted leading-relaxed">
+                    Mature grass harvested every 3–5 years without replanting.
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-primary/10 bg-white/70 p-3.5 shadow-2xs">
+                  <div className="flex items-center gap-2 text-primary font-semibold text-xs">
+                    <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
+                    <span>Non-Toxic</span>
+                  </div>
+                  <p className="mt-1 text-[11px] text-muted leading-relaxed">
+                    100% food-grade seals with natural organic plant oils.
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-primary/10 bg-white/70 p-3.5 shadow-2xs">
+                  <div className="flex items-center gap-2 text-primary font-semibold text-xs">
+                    <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
+                    <span>Zero Plastic</span>
+                  </div>
+                  <p className="mt-1 text-[11px] text-muted leading-relaxed">
+                    Thoughtfully delivered in 100% biodegradable materials.
+                  </p>
+                </div>
               </div>
-              <p className="max-w-2xl text-sm sm:text-base leading-7 text-muted">
-                {content?.valuesIntro ??
-                  "At VANA, our values shape everything we do, from the materials we choose to the products we create. We are committed to making home essentials that are good for you, and kinder to the planet."}
-              </p>
-            </div>
 
-            <div className="mt-12 grid gap-8 lg:grid-cols-4 lg:divide-x lg:divide-primary/15">
-              {valueItems.map((value, index) => (
-                <article className="lg:px-10 lg:first:pl-0 lg:last:pr-0" key={value.title}>
-                  <div className="mb-5 text-4xl text-primary">{index + 1}</div>
-                  <h3 className="font-serif text-xl text-primary">{value.title}</h3>
-                  <p className="mt-4 max-w-xs text-sm leading-7 text-muted">{value.text}</p>
-                </article>
-              ))}
-            </div>
-          </Container>
-        </section>
-
-        <section className="pb-14">
-          <Container>
-            <div className="grid overflow-hidden rounded-md bg-leaf lg:grid-cols-[0.55fr_1fr]">
-              <div className="p-8 sm:p-12">
-                <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-primary">Get Involved</p>
-                <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-text">{journey?.heading ?? "Join our journey"}</h2>
-                <p className="mt-4 max-w-md text-sm sm:text-base leading-7 text-muted">
-                  {journey?.description ??
-                    "Be part of a growing community that values sustainable living, thoughtful design and a healthier planet."}
-                </p>
-                <Button className="mt-7 inline-flex items-center gap-2 rounded-full" href={journey?.primaryCta?.href ?? "/shop"}>
-                  <span>{journey?.primaryCta?.label ?? "Shop Our Collection"}</span>
+              {/* CTA Button */}
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <Button
+                  className="h-11 rounded-full px-7 text-xs sm:text-sm font-semibold bg-primary hover:bg-primary/90 text-white shadow-xs inline-flex items-center gap-2"
+                  href={story?.primaryCta?.href ?? "/shop"}
+                >
+                  <span>{story?.primaryCta?.label ?? "Explore Our Collection"}</span>
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </div>
-              <CmsImageSlot
-                image={journey?.image}
-                alt={journey?.heading ?? "Join our journey"}
-                label="CTA image from CMS"
-                className="min-h-[280px] rounded-none border-0 bg-[radial-gradient(circle_at_55%_50%,#d98e2b_0_14%,transparent_15%),linear-gradient(110deg,#f8fff2,#fff8ee_55%,#d8e4c5)] text-primary/45"
-              />
+            </div>
+
+            {/* Right Column: Clean Image Presentation */}
+            <div className="relative group self-stretch">
+              {/* Subtle ambient blur glow */}
+              <div className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-leaf/80 via-primary/5 to-transparent blur-xl pointer-events-none opacity-60 group-hover:opacity-100 transition-opacity" />
+
+              <div className="relative h-full min-h-[420px] w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-primary/15 bg-primary/10 shadow-xl">
+                {/* Story Image from CMS */}
+                <CmsImageSlot
+                  image={story?.image}
+                  alt={story?.heading ?? "Our Story"}
+                  label="Story image from CMS"
+                  className="h-full w-full rounded-none border-0"
+                  imageClassName="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
             </div>
           </Container>
         </section>
+
+        {/* Helping Creators Directly - 3-Image Bento Grid Showcase */}
+        <CreatorsSection content={content?.creatorsSection} />
+
+        {/* Brand Journey - Bamboo Stalk & Sprouting Leaf Timeline */}
+        <BrandJourney content={content?.timelineSection} />
+
+        {/* Brand Values - Enhanced 4 Pillars with Images */}
+        <BrandValues intro={content?.valuesIntro} values={content?.values} />
+
+        {/* Know Our Team - Founder + YouTube Video */}
+        <TeamSection content={content?.teamSection} />
+
+          {/* Full-width CTA Section - Same style as the Home Page */}
+          <section className="relative min-h-[440px] lg:min-h-[480px] overflow-hidden bg-primary/20 px-8 py-20 sm:py-24 lg:py-28 text-center text-white flex items-center justify-center">
+            <CmsImageSlot
+              image={journey?.image ?? homeCta?.image}
+              alt={journey?.heading ?? homeCta?.heading ?? "VANA bamboo promise"}
+              label="CTA background image from CMS"
+              className="absolute inset-0 h-full w-full rounded-none border-0"
+              imageClassName="object-cover"
+            />
+            <div className="absolute inset-0 bg-black/40" />
+            <div className="relative z-10 mx-auto max-w-5xl">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-white/90">
+                {journey?.eyebrow ?? homeCta?.eyebrow ?? "Our Promise"}
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-white">
+                {journey?.heading ?? homeCta?.heading ?? "A greener home, a brighter future."}
+              </h2>
+              <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg leading-8 text-white/90">
+                {journey?.description ??
+                  homeCta?.description ??
+                  "Sustainable bamboo. Thoughtfully designed. Made for everyday life."}
+              </p>
+              <Button
+                className="mt-9 h-12 px-9 text-sm font-semibold bg-accent hover:bg-white hover:text-text text-white inline-flex items-center gap-2 rounded-full shadow-xs transition-colors"
+                href={journey?.primaryCta?.href ?? homeCta?.primaryCta?.href ?? "/shop"}
+              >
+                <span>{journey?.primaryCta?.label ?? homeCta?.primaryCta?.label ?? "Shop Now"}</span>
+                <ArrowRight className="h-5 w-5" />
+              </Button>
+            </div>
+          </section>
       </main>
     </SiteShell>
   );
