@@ -1,12 +1,10 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import {
   Play,
   X,
-  ChevronLeft,
-  ChevronRight,
   Eye,
   ShoppingBag,
   ExternalLink,
@@ -124,7 +122,6 @@ function getYouTubeId(url?: string): string | null {
 }
 
 export function ReelsSection({ content }: { content?: CmsReelsSection | null }) {
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [activeReel, setActiveReel] = useState<ReelItem | null>(null);
 
   // Map CMS reels or use the user's YouTube Shorts
@@ -154,13 +151,6 @@ export function ReelsSection({ content }: { content?: CmsReelsSection | null }) 
     })
     : DEFAULT_REELS;
 
-  const scroll = (direction: "left" | "right") => {
-    if (scrollContainerRef.current) {
-      const scrollAmount = direction === "left" ? -320 : 320;
-      scrollContainerRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
-    }
-  };
-
   const activeYtId = activeReel ? getYouTubeId(activeReel.videoUrl) : null;
 
   return (
@@ -183,8 +173,8 @@ export function ReelsSection({ content }: { content?: CmsReelsSection | null }) 
               </p>
             </div>
 
-            {/* Actions: YouTube Shorts Badge & Carousel Navigation Arrows */}
-            <div className="flex items-center gap-3 shrink-0">
+            {/* YouTube Shorts Badge */}
+            <div className="flex shrink-0 items-center">
               <a
                 href="https://www.youtube.com"
                 target="_blank"
@@ -194,43 +184,27 @@ export function ReelsSection({ content }: { content?: CmsReelsSection | null }) 
                 <YouTubeIcon className="h-4 w-4 text-red-600" />
                 <span>{content?.instagramHandle ?? "@vanabamboo"}</span>
               </a>
-
-              <div className="hidden sm:flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => scroll("left")}
-                  aria-label="Previous reels"
-                  className="grid h-11 w-11 place-items-center rounded-full border border-primary/20 bg-white text-text shadow-xs transition-colors hover:bg-primary hover:text-white"
-                >
-                  <ChevronLeft className="h-5 w-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scroll("right")}
-                  aria-label="Next reels"
-                  className="grid h-11 w-11 place-items-center rounded-full border border-primary/20 bg-white text-text shadow-xs transition-colors hover:bg-primary hover:text-white"
-                >
-                  <ChevronRight className="h-5 w-5" />
-                </button>
-              </div>
             </div>
           </div>
 
-          {/* Reels Carousel Track */}
-          <div
-            ref={scrollContainerRef}
-            className="flex gap-5 overflow-x-auto scroll-smooth pb-4 pt-1 snap-x snap-mandatory scrollbar-none"
-            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-          >
-            {reels.map((reel) => {
-              const ytId = getYouTubeId(reel.videoUrl);
-              const thumb = reel.thumbnail || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : undefined);
-
-              return (
+          <div className="reels-marquee overflow-hidden pb-4 pt-1">
+            <div className="reels-marquee-track">
+              {[0, 1].map((copyIndex) => (
                 <div
-                  key={reel.id}
-                  className="w-[260px] sm:w-[280px] shrink-0 snap-start"
+                  className="reels-marquee-group"
+                  key={copyIndex}
+                  aria-hidden={copyIndex === 1}
+                  inert={copyIndex === 1}
                 >
+                  {reels.map((reel) => {
+                    const ytId = getYouTubeId(reel.videoUrl);
+                    const thumb = reel.thumbnail || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : undefined);
+
+                    return (
+                      <div
+                        key={`${copyIndex}-${reel.id}`}
+                        className="w-[260px] shrink-0 sm:w-[280px]"
+                      >
                   <div
                     onClick={() => setActiveReel(reel)}
                     className="group relative aspect-[9/16] w-full cursor-pointer overflow-hidden rounded-2xl border border-primary/15 bg-primary/10 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
@@ -313,8 +287,11 @@ export function ReelsSection({ content }: { content?: CmsReelsSection | null }) 
                     </div>
                   </div>
                 </div>
-              );
-            })}
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
           </div>
         </Container>
       </Section>

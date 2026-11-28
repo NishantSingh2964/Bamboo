@@ -111,6 +111,10 @@ export default async function Home() {
         product: testimonials[idx % testimonials.length].product,
       }))
     : testimonials;
+  const testimonialBatches: Array<typeof testimonialItems> = [];
+  for (let index = 0; index < testimonialItems.length; index += 3) {
+    testimonialBatches.push(testimonialItems.slice(index, index + 3));
+  }
   const newsletter = content?.newsletterCta;
 
   return (
@@ -203,10 +207,18 @@ export default async function Home() {
               <ArrowRight className="h-4 w-4 text-primary transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {featuredProducts.map((product, idx) => (
-              <HomeProductCard key={product.slug} product={product} index={idx} />
-            ))}
+          <div className="product-marquee overflow-hidden">
+            <div className="product-marquee-track">
+              {[0, 1].map((copyIndex) => (
+                <div className="product-marquee-group" key={copyIndex} aria-hidden={copyIndex === 1}>
+                  {featuredProducts.map((product, idx) => (
+                    <div className="product-marquee-item" key={`${copyIndex}-${product.slug}`}>
+                      <HomeProductCard product={product} index={idx} />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </Container>
       </Section>
@@ -279,59 +291,76 @@ export default async function Home() {
           </div>
 
           {/* Testimonial Cards */}
-          <div className="grid gap-6 md:grid-cols-3">
-            {testimonialItems.map((item, idx) => (
-              <article
-                key={item.name + idx}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-primary/10 bg-white p-6 sm:p-7 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-              >
-                {/* Decorative quote mark */}
-                <Quote className="pointer-events-none absolute right-4 top-4 h-16 w-16 text-primary/5 transition-colors group-hover:text-primary/10" />
+          <div className="testimonial-marquee overflow-hidden">
+            <div className="testimonial-marquee-track">
+              {[0, 1].map((copyIndex) => (
+                <div
+                  className="testimonial-marquee-copy"
+                  key={copyIndex}
+                  aria-hidden={copyIndex === 1}
+                  inert={copyIndex === 1}
+                >
+                  {testimonialBatches.map((batch, batchIndex) => (
+                    <div className="testimonial-marquee-batch" key={batchIndex}>
+                      <div className="grid gap-6 md:grid-cols-3">
+                        {batch.map((item, idx) => (
+                          <article
+                            key={item.name + idx}
+                            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-primary/10 bg-white p-6 sm:p-7 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                          >
+                            {/* Decorative quote mark */}
+                            <Quote className="pointer-events-none absolute right-4 top-4 h-16 w-16 text-primary/5 transition-colors group-hover:text-primary/10" />
 
-                <div className="relative z-10">
-                  {/* Top row: stars + verified purchase */}
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <div className="flex items-center gap-1">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                      ))}
+                            <div className="relative z-10">
+                              {/* Top row: stars + verified purchase */}
+                              <div className="flex items-center justify-between gap-2 mb-4">
+                                <div className="flex items-center gap-1">
+                                  {[...Array(5)].map((_, i) => (
+                                    <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                                  ))}
+                                </div>
+                                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-800 border border-emerald-200/60">
+                                  <CheckCircle2 className="h-3 w-3 text-emerald-600" />
+                                  Verified Buyer
+                                </span>
+                              </div>
+
+                              {/* Quote content */}
+                              <p className="font-sans text-sm sm:text-[15px] leading-relaxed text-text/85 italic">
+                                &ldquo;{item.quote}&rdquo;
+                              </p>
+
+                              {/* Purchased item tag */}
+                              {item.product && (
+                                <div className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-leaf/60 px-2.5 py-1 text-[11px] font-medium text-primary">
+                                  <span>Purchased:</span>
+                                  <span className="font-semibold">{item.product}</span>
+                                </div>
+                              )}
+                            </div>
+
+                            {/* Author footer */}
+                            <div className="relative z-10 mt-6 pt-5 border-t border-primary/10 flex items-center gap-3.5">
+                              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#e4eedc,#cfdfc4)] text-sm font-bold text-primary shadow-xs">
+                                {item.name.slice(0, 1)}
+                              </div>
+                              <div>
+                                <p className="text-sm font-semibold text-text group-hover:text-primary transition-colors">
+                                  {item.name}
+                                </p>
+                                <p className="text-xs text-muted mt-0.5">
+                                  {item.place}
+                                </p>
+                              </div>
+                            </div>
+                          </article>
+                        ))}
+                      </div>
                     </div>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-800 border border-emerald-200/60">
-                      <CheckCircle2 className="h-3 w-3 text-emerald-600" />
-                      Verified Buyer
-                    </span>
-                  </div>
-
-                  {/* Quote content */}
-                  <p className="font-sans text-sm sm:text-[15px] leading-relaxed text-text/85 italic">
-                    &ldquo;{item.quote}&rdquo;
-                  </p>
-
-                  {/* Purchased item tag */}
-                  {item.product && (
-                    <div className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-leaf/60 px-2.5 py-1 text-[11px] font-medium text-primary">
-                      <span>Purchased:</span>
-                      <span className="font-semibold">{item.product}</span>
-                    </div>
-                  )}
+                  ))}
                 </div>
-
-                {/* Author footer */}
-                <div className="relative z-10 mt-6 pt-5 border-t border-primary/10 flex items-center gap-3.5">
-                  <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#e4eedc,#cfdfc4)] text-sm font-bold text-primary shadow-xs">
-                    {item.name.slice(0, 1)}
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-text group-hover:text-primary transition-colors">
-                      {item.name}
-                    </p>
-                    <p className="text-xs text-muted mt-0.5">
-                      {item.place}
-                    </p>
-                  </div>
-                </div>
-              </article>
-            ))}
+              ))}
+            </div>
           </div>
         </Container>
       </Section>
