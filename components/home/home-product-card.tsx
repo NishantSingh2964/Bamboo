@@ -19,7 +19,7 @@ export function HomeProductCard({
   product,
   index = 0,
 }: {
-  product: Product & { image?: unknown };
+  product: Product & { image?: unknown; isBestseller?: boolean };
   index?: number;
 }) {
   const [isLiked, setIsLiked] = useState(false);
@@ -35,7 +35,7 @@ export function HomeProductCard({
         original: 999,
       });
 
-  const isBestSeller = index === 0 || index === 2;
+  const isBestSeller = product.isBestseller ?? (index === 0 || index === 2);
   const reviewsCount = 98 - index * 6;
 
   const handleAddToCart = (e: React.MouseEvent) => {
@@ -51,7 +51,7 @@ export function HomeProductCard({
     <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-primary/10 bg-white p-3.5 shadow-xs hover:shadow-md transition-all duration-200">
       <div>
         {/* Product Image Area with Badges */}
-        <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#f5f1eb]">
+        <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#faf8f5] flex items-center justify-center p-3">
           {/* Best Seller Badge */}
           {isBestSeller && (
             <span className="absolute left-2.5 top-2.5 z-10 rounded-full bg-primary px-3 py-1 text-[11px] font-semibold text-white shadow-xs">
@@ -79,17 +79,18 @@ export function HomeProductCard({
           </button>
 
           {/* Product Image or Clean Placeholder */}
-          <Link href={`/products/${product.slug}`} className="block h-full w-full">
+          <Link href={`/products/${product.slug}`} className="flex h-full w-full items-center justify-center">
             {typeof product.image === "string" && product.image ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={product.image}
                 alt={product.name}
-                className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                className="max-h-full max-w-full object-contain object-center transition-transform duration-300 group-hover:scale-105"
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center p-4 text-center text-xs font-semibold uppercase tracking-[0.16em] text-primary/60 bg-[linear-gradient(135deg,#f8efe3,#fffaf1_52%,#e3d4bd)]">
-                Product image
+              <div className="flex h-full w-full flex-col items-center justify-center p-4 text-center text-xs font-semibold uppercase tracking-[0.16em] text-primary/60 bg-leaf/30 rounded-lg">
+                <span className="font-serif text-sm normal-case text-text/70">{product.name}</span>
+                <span className="mt-1 text-[10px] text-primary/50">Handcrafted</span>
               </div>
             )}
           </Link>

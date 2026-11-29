@@ -61,8 +61,15 @@ export default async function Home() {
     getHomePageContent(),
     getAllProducts(),
   ]);
-  const featuredProducts: Product[] = cmsProducts?.length
-    ? cmsProducts.slice(0, 4).map((cms, index) => {
+
+  // Prioritize products that have images uploaded from Sanity
+  const productsWithImages = cmsProducts?.filter((p) => Boolean(p.image || p.cloudinaryImages?.[0]?.url)) || [];
+  const sourceProducts = productsWithImages.length >= 4
+    ? productsWithImages.slice(0, 4)
+    : (cmsProducts?.length ? cmsProducts.slice(0, 4) : []);
+
+  const featuredProducts = sourceProducts.length
+    ? sourceProducts.map((cms, index) => {
         let image = "";
         if (cms.cloudinaryImages?.[0]?.url) {
           image = cms.cloudinaryImages[0].url;
@@ -76,24 +83,24 @@ export default async function Home() {
           image = cms.image;
         }
 
-        const fallback = products[index];
         const numPrice = typeof cms.price === "number"
           ? (cms.price < 150 ? Math.round(cms.price * 80) : cms.price)
-          : fallback ? Number(fallback.price.replace(/[^0-9.]/g, "")) * 80 : 799;
+          : 999;
         const compareAtPrice = typeof cms.compareAtPrice === "number"
           ? (cms.compareAtPrice < 150 ? Math.round(cms.compareAtPrice * 80) : cms.compareAtPrice)
           : Math.round(numPrice * 1.25);
 
         return {
-          name: cms.title || fallback?.name || "Bamboo Product",
-          slug: cms.slug?.current || fallback?.slug || `product-${index + 1}`,
-          category: cms.category?.title || fallback?.category || "Home Decor",
-          price: `₹${numPrice}`,
+          name: cms.title || "Bamboo Product",
+          slug: cms.slug?.current || `product-${index + 1}`,
+          category: cms.category?.title || "Home Decor",
+          price: `₹${numPrice.toLocaleString("en-IN")}`,
           rating: "4.8",
-          material: cms.materials?.map((material) => material.title).filter(Boolean).join(" + ") || fallback?.material || "Bamboo",
+          material: cms.materials?.map((m) => m.title).filter(Boolean).join(" + ") || "Bamboo",
           image,
           currentPrice: numPrice,
           originalPrice: compareAtPrice,
+          isBestseller: cms.isBestseller ?? (index === 0),
         };
       })
     : products.slice(0, 4);

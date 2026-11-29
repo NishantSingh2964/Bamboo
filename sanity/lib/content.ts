@@ -38,11 +38,14 @@ export type CmsProduct = {
   price?: number;
   compareAtPrice?: number;
   shortDescription?: string;
+  description?: unknown;
+  materialsCare?: unknown;
+  shippingReturns?: unknown;
   image?: unknown;
   images?: unknown[];
   cloudinaryImages?: Array<{ url?: string; alt?: string }>;
   isBestseller?: boolean;
-  category?: { title?: string };
+  category?: { title?: string; slug?: { current?: string } };
   materials?: Array<{ title?: string }>;
   relatedProducts?: CmsProduct[];
 };
@@ -54,6 +57,8 @@ export type CmsBlogPost = {
   publishedAt?: string;
   excerpt?: string;
   mainImage?: unknown;
+  heroImage?: unknown;
+  body?: unknown;
   category?: { title?: string; slug?: { current?: string }; image?: unknown };
   author?: { name?: string; image?: unknown };
 };
@@ -589,13 +594,16 @@ export async function getProductBySlug(slug: string): Promise<CmsProduct | null>
         price,
         compareAtPrice,
         shortDescription,
+        description,
+        materialsCare,
+        shippingReturns,
         image,
         images,
         cloudinaryImages,
         isBestseller,
-        category->{title},
+        category->{title, slug},
         materials[]->{title},
-        relatedProducts[]->{_id, title, slug, price, shortDescription, image, category->{title}}
+        relatedProducts[]->{_id, title, slug, price, compareAtPrice, shortDescription, image, cloudinaryImages, isBestseller, category->{title}}
       }`,
       { slug },
     );
@@ -657,8 +665,9 @@ export async function getBlogPostBySlug(slug: string): Promise<CmsBlogPost | nul
         slug,
         publishedAt,
         excerpt,
-        mainImage,
-        category->{title},
+        "heroImage": coalesce(heroImage, mainImage),
+        body,
+        category->{title, slug, image},
         author->{name, image}
       }`,
       { slug },
