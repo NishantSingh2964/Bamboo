@@ -11,6 +11,7 @@ import { CategoriesSection } from "@/components/home/categories-section";
 import { FaqSection } from "@/components/home/faq-section";
 import { GlobalNewsletterCta } from "@/components/home/newsletter-cta";
 import { HomeProductCard } from "@/components/home/home-product-card";
+import { PromiseCta } from "@/components/home/promise-cta";
 import type { Product } from "@/lib/site-data";
 import { products } from "@/lib/site-data";
 import { getAllProducts, getHomePageContent } from "@/sanity/lib/content";
@@ -233,31 +234,7 @@ export default async function Home() {
       {/* Our Story & Product Utility Section */}
       <StorySection story={story} />
 
-      <Section compact className="bg-cream">
-          <div className="relative min-h-[440px] lg:min-h-[480px] overflow-hidden rounded-none bg-primary/20 px-8 py-20 sm:py-24 lg:py-28 text-center text-white flex items-center justify-center">
-            <CmsImageSlot
-              image={newsletter?.image}
-              alt={newsletter?.heading ?? "VANA bamboo promise"}
-              label="CTA background image from CMS"
-              className="absolute inset-0 h-full w-full rounded-none border-0"
-              imageClassName="object-cover"
-            />
-            <div className="absolute inset-0 bg-black/35" />
-            <div className="relative z-10 mx-auto max-w-5xl">
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-white/90">Our Promise</p>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-white">
-                {newsletter?.heading ?? "A greener home, a brighter future."}
-              </h2>
-              <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg leading-8 text-white/90">
-                {newsletter?.description ?? "Sustainable bamboo. Thoughtfully designed. Made for everyday life."}
-              </p>
-              <Button className="mt-9 h-12 px-9 text-sm font-semibold bg-accent hover:bg-text text-white inline-flex items-center gap-2 rounded-full shadow-xs" href={newsletter?.primaryCta?.href ?? "/shop"}>
-                <span>{newsletter?.primaryCta?.label ?? "Shop Now"}</span>
-                <ArrowRight className="h-5 w-5" />
-              </Button>
-            </div>
-          </div>
-      </Section>
+      <PromiseCta content={newsletter} />
 
       {/* Reels Section - Below CTA and above Categories */}
       <ReelsSection content={content?.reelsSection} />

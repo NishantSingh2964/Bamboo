@@ -172,6 +172,40 @@ export type ShopPageContent = {
   newsletterSection?: CmsNewsletterCta;
 };
 
+export type CartPageContent = {
+  hero?: CmsHero;
+  title?: string;
+};
+
+export type CheckoutPageContent = {
+  hero?: CmsHero;
+};
+
+export type VanaCoinsPageContent = {
+  eyebrow?: string;
+  heading?: string;
+  description?: string;
+  coinImage?: unknown;
+  coinBalanceTitle?: string;
+  earningRateCoins?: number;
+  earningSpendAmount?: number;
+  expiryMonths?: number;
+  earnTitle?: string;
+  earnDescription?: string;
+  useTitle?: string;
+  useDescription?: string;
+  coinsPerRupee?: number;
+  maxOrderDiscountPercent?: number;
+  expiryNote?: string;
+  redemptionNote?: string;
+  activityTitle?: string;
+};
+
+export type ProfilePageContent = {
+  heroImage?: unknown;
+  heroImageAlt?: string;
+};
+
 export type CmsCreatorImageItem = {
   image?: unknown;
   tag?: string;
@@ -382,6 +416,76 @@ export async function getShopPageContent(): Promise<ShopPageContent | null> {
     );
   } catch (error) {
     console.warn("Sanity fetch error (shopPage):", error);
+    return null;
+  }
+}
+
+export async function getCartPageContent(): Promise<CartPageContent | null> {
+  try {
+    return await client.fetch<CartPageContent | null>(
+      `*[_type == "cartPageSettings"] | order(_updatedAt desc)[0]{
+        title,
+        hero
+      }`,
+    );
+  } catch (error) {
+    console.warn("Sanity fetch error (cartPageSettings):", error);
+    return null;
+  }
+}
+
+export async function getCheckoutPageContent(): Promise<CheckoutPageContent | null> {
+  try {
+    return await client.fetch<CheckoutPageContent | null>(
+      `*[_type == "checkoutPageSettings"] | order(_updatedAt desc)[0]{
+        hero
+      }`,
+    );
+  } catch (error) {
+    console.warn("Sanity fetch error (checkoutPageSettings):", error);
+    return null;
+  }
+}
+
+export async function getVanaCoinsPageContent(): Promise<VanaCoinsPageContent | null> {
+  try {
+    return await client.fetch<VanaCoinsPageContent | null>(
+      `*[_type == "vanaCoinsPageSettings"] | order(_updatedAt desc)[0]{
+        eyebrow,
+        heading,
+        description,
+        coinImage,
+        coinBalanceTitle,
+        earningRateCoins,
+        earningSpendAmount,
+        expiryMonths,
+        earnTitle,
+        earnDescription,
+        useTitle,
+        useDescription,
+        coinsPerRupee,
+        maxOrderDiscountPercent,
+        expiryNote,
+        redemptionNote,
+        activityTitle
+      }`,
+    );
+  } catch (error) {
+    console.warn("Sanity fetch error (vanaCoinsPageSettings):", error);
+    return null;
+  }
+}
+
+export async function getProfilePageContent(): Promise<ProfilePageContent | null> {
+  try {
+    return await client.fetch<ProfilePageContent | null>(
+      `*[_type == "profilePageSettings"] | order(_updatedAt desc)[0]{
+        heroImage,
+        heroImageAlt
+      }`,
+    );
+  } catch (error) {
+    console.warn("Sanity fetch error (profilePageSettings):", error);
     return null;
   }
 }

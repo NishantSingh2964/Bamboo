@@ -1,76 +1,62 @@
 import { SiteShell } from "@/components/layout/site-shell";
-import { Accordion } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
+import { CmsImageSlot } from "@/components/ui/cms-image-slot";
 import { Container } from "@/components/ui/container";
-import { MediaPlaceholder } from "@/components/ui/media-placeholder";
-import { PageHeader } from "@/components/ui/page-header";
-import { ProductCard } from "@/components/ui/product-card";
-import { Section } from "@/components/ui/section";
-import { products } from "@/lib/site-data";
+import { CartContents } from "@/components/cart/cart-contents";
+import { PromiseCta } from "@/components/home/promise-cta";
+import { getCartPageContent, getHomePageContent } from "@/sanity/lib/content";
 
-export default function CartPage() {
+export default async function CartPage() {
+  const [pageContent, homeContent] = await Promise.all([
+    getCartPageContent(),
+    getHomePageContent(),
+  ]);
+  const hero = pageContent?.hero;
+
   return (
     <SiteShell>
-      <PageHeader title="Your Cart" />
-      <Section compact>
-        <Container className="grid gap-8 lg:grid-cols-[1fr_360px]">
-          <div className="space-y-5">
-            {products.slice(0, 2).map((product) => (
-              <div className="grid grid-cols-[96px_1fr] gap-4 border-b border-primary/10 pb-5" key={product.slug}>
-                <MediaPlaceholder label="Image" className="aspect-square min-h-0" />
-                <div className="grid gap-3 sm:grid-cols-4 sm:items-center">
-                  <div>
-                    <h2 className="text-sm font-semibold text-text">{product.name}</h2>
-                    <p className="text-xs text-muted">{product.material}</p>
-                  </div>
-                  <p className="text-sm text-text">{product.price}</p>
-                  <div className="inline-flex h-9 w-fit items-center rounded-md border border-primary/15 text-sm">
-                    <button className="px-3">-</button>
-                    <span className="px-3">1</span>
-                    <button className="px-3">+</button>
-                  </div>
-                  <button className="text-left text-xs text-muted">Remove</button>
-                </div>
-              </div>
-            ))}
-            <div>
-              <h2 className="mb-3 text-sm font-semibold text-text">Promo code</h2>
-              <form className="flex gap-3">
-                <input className="h-11 flex-1 rounded-md border border-primary/15 px-3 text-sm" placeholder="Enter code" />
-                <Button>Apply</Button>
-              </form>
-            </div>
-            <Accordion
-              items={[
-                { question: "Description", answer: "A beautifully crafted bamboo mug, perfect for your everyday coffee or tea." },
-                { question: "Materials & Care", answer: "Clean with mild soap and dry immediately." },
-                { question: "Shipping & Returns", answer: "Shipping estimates are calculated at checkout." },
-              ]}
+      <main className="bg-cream">
+        <section className="relative isolate overflow-hidden border-b border-primary/10 bg-leaf/60">
+          {hero?.image ? (
+            <CmsImageSlot
+              image={hero.image}
+              alt={hero.heading ?? "Bamboo homeware"}
+              label="Cart hero image"
+              className="absolute inset-0"
+              imageClassName="object-cover"
             />
-          </div>
-          <aside className="h-fit rounded-md border border-primary/10 p-5">
-            <h2 className="font-serif text-2xl text-text">Order Summary</h2>
-            <div className="mt-5 space-y-3 text-sm">
-              <div className="flex justify-between"><span>Subtotal</span><span>$66.00</span></div>
-              <div className="flex justify-between"><span>Shipping</span><span>$8.00</span></div>
-              <div className="flex justify-between border-t border-primary/10 pt-3 font-semibold"><span>Total</span><span>$74.00</span></div>
+          ) : null}
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-cream/45 via-cream/20 to-transparent" />
+          <Container className="relative z-10 py-14 sm:py-18 lg:py-20">
+            <div className="max-w-3xl">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-cream/90 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-primary shadow-xs backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                <span>{hero?.eyebrow ?? "Your VANA edit"}</span>
+              </div>
+              <h1 className="max-w-2xl font-serif text-4xl font-normal leading-[1.08] text-text sm:text-5xl lg:text-6xl">
+                {hero?.heading ?? pageContent?.title ?? "Your Cart"}
+              </h1>
+              <p className="mt-6 max-w-xl text-base leading-8 text-text/80 sm:text-lg">
+                {hero?.description ?? "Thoughtful pieces for the rituals that make a home."}
+              </p>
+              <ol aria-label="Checkout progress" className="mt-7 flex flex-wrap items-center gap-2 text-xs font-semibold sm:gap-3">
+                <li aria-current="step" className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary py-1.5 pl-1.5 pr-3 text-white shadow-sm">
+                  <span className="grid h-7 w-7 place-items-center rounded-full bg-white text-xs text-primary shadow-sm">1</span>Cart
+                </li>
+                <li aria-hidden="true" className="h-px w-5 bg-primary/35 sm:w-8" />
+                <li className="inline-flex items-center gap-2 rounded-full border border-white/50 bg-white/40 py-1.5 pl-1.5 pr-3 text-text/75 backdrop-blur-sm">
+                  <span className="grid h-7 w-7 place-items-center rounded-full border border-primary/20 bg-white/70 text-xs text-muted">2</span>Checkout
+                </li>
+                <li aria-hidden="true" className="h-px w-5 bg-primary/35 sm:w-8" />
+                <li className="inline-flex items-center gap-2 rounded-full border border-white/50 bg-white/40 py-1.5 pl-1.5 pr-3 text-text/75 backdrop-blur-sm">
+                  <span className="grid h-7 w-7 place-items-center rounded-full border border-primary/20 bg-white/70 text-xs text-muted">3</span>Complete
+                </li>
+              </ol>
             </div>
-            <Button className="mt-6 w-full" href="/checkout">
-              Proceed to Checkout
-            </Button>
-          </aside>
-        </Container>
-      </Section>
-      <Section compact>
-        <Container>
-          <h2 className="font-serif text-3xl text-text">Reviews</h2>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {products.slice(1, 5).map((product) => (
-              <ProductCard key={product.slug} product={product} />
-            ))}
-          </div>
-        </Container>
-      </Section>
+          </Container>
+        </section>
+        <CartContents />
+      </main>
+      <PromiseCta content={homeContent?.newsletterCta} />
     </SiteShell>
   );
 }

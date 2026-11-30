@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Star, Heart, ShoppingCart, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/lib/site-data";
+import { useCart } from "@/components/cart/cart-provider";
 
 const INR_PRICES: Record<string, { current: number; original: number }> = {
   "bamboo-mug": { current: 599, original: 799 },
@@ -22,6 +23,7 @@ export function HomeProductCard({
   product: Product & { image?: unknown; isBestseller?: boolean };
   index?: number;
 }) {
+  const { addItem } = useCart();
   const [isLiked, setIsLiked] = useState(false);
   const [isAdded, setIsAdded] = useState(false);
 
@@ -41,6 +43,15 @@ export function HomeProductCard({
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    addItem(
+      {
+        slug: product.slug,
+        name: product.name,
+        price: priceData.current,
+        category: product.category,
+        image: typeof product.image === "string" ? product.image : undefined,
+      },
+    );
     setIsAdded(true);
     setTimeout(() => {
       setIsAdded(false);

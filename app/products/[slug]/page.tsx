@@ -175,6 +175,7 @@ export default async function ProductDetailPage(props: { params: Promise<{ slug:
                 compareAtPrice={origPrice}
                 shortDescription={currentProduct.shortDescription}
                 slug={currentProduct.slug?.current || slug}
+                image={galleryImages[0]?.url}
               />
             </aside>
           </Container>

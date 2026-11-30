@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed:vana-coins": "node scripts/seed-vana-coins-page.mjs"
   },
   "dependencies": {
     "@sanity/image-url": "^2.1.1",

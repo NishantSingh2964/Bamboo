@@ -183,6 +183,7 @@ export const cartPageSettings = defineType({
     prepare: () => ({ title: "Cart Page Settings" }),
   },
   fields: [
+    defineField({ name: "hero", title: "Cart Hero", type: "heroSection" }),
     defineField({ name: "title", title: "Title", type: "string" }),
     defineField({ name: "promoLabel", title: "Promo Label", type: "string" }),
     defineField({ name: "summaryTitle", title: "Summary Title", type: "string" }),
@@ -197,6 +198,7 @@ export const checkoutPageSettings = defineType({
     prepare: () => ({ title: "Checkout Page Settings" }),
   },
   fields: [
+    defineField({ name: "hero", title: "Checkout Hero", type: "heroSection" }),
     defineField({ name: "steps", title: "Steps", type: "array", of: [{ type: "string" }] }),
     defineField({ name: "confirmation", title: "Confirmation State", type: "heroSection" }),
   ],

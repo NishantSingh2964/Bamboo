@@ -17,6 +17,7 @@ import {
   Clock,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useCart } from "@/components/cart/cart-provider";
 
 export function ProductActions({
   title,
@@ -25,6 +26,7 @@ export function ProductActions({
   compareAtPrice,
   shortDescription,
   slug,
+  image,
 }: {
   title: string;
   category?: string;
@@ -32,7 +34,9 @@ export function ProductActions({
   compareAtPrice?: number;
   shortDescription?: string;
   slug: string;
+  image?: string;
 }) {
+  const { addItem } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [isAdded, setIsAdded] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(false);
@@ -49,6 +53,7 @@ export function ProductActions({
     : null;
 
   const handleAddToCart = () => {
+    addItem({ slug, name: title, price, category, image }, quantity);
     setIsAdded(true);
     setTimeout(() => {
       setIsAdded(false);

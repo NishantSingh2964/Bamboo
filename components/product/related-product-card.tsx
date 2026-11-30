@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import type { CmsProduct } from "@/sanity/lib/content";
 import { urlFor } from "@/sanity/lib/image";
 import type { SanityImageSource } from "@sanity/image-url";
+import { useCart } from "@/components/cart/cart-provider";
 
 function resolveImageUrl(img?: unknown): string {
   if (!img) return "";
@@ -32,6 +33,7 @@ export function RelatedProductCard({
   product: CmsProduct;
   index?: number;
 }) {
+  const { addItem } = useCart();
   const [isLiked, setIsLiked] = useState(false);
   const [isAdded, setIsAdded] = useState(false);
 
@@ -52,6 +54,7 @@ export function RelatedProductCard({
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    addItem({ slug, name: title, price: numPrice, category: product.category?.title, image: imageUrl });
     setIsAdded(true);
     setTimeout(() => {
       setIsAdded(false);

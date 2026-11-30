@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { cn } from "@/lib/utils";
+import { useCart } from "@/components/cart/cart-provider";
 
 export type ShopProduct = {
   id: string;
@@ -199,6 +200,7 @@ export function ShopCatalogView({
   categories?: Array<{ name: string; count: number | string }>;
   initialCategory?: string;
 }) {
+  const { addItem } = useCart();
   const activeCategories = categories?.length ? categories : DEFAULT_CATEGORIES;
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedCategories, setSelectedCategories] = useState<string[]>(() => {
@@ -259,6 +261,13 @@ export function ShopCatalogView({
 
   // Add to cart handler
   const handleAddToCart = (product: ShopProduct) => {
+    addItem({
+      slug: product.slug,
+      name: product.name,
+      price: product.price,
+      category: product.category,
+      image: product.image,
+    });
     setAddedItemName(product.name);
     setTimeout(() => {
       setAddedItemName(null);

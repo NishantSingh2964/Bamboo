@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Container } from "@/components/ui/container";
+import { useCart } from "@/components/cart/cart-provider";
 // Icons from lucide-react
 import { Search, ChevronDown, Menu, X, ArrowRight, Sparkles } from "lucide-react";
 // Icons from react-icons
@@ -41,7 +42,7 @@ export function Navbar({
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [showAnnouncement, setShowAnnouncement] = useState(true);
-  const [cartCount, setCartCount] = useState(2); // Default badge count as shown in design mockup
+  const { items: cartItems, itemCount: cartCount, subtotal, setQuantity, removeItem } = useCart();
 
   const enableTransparent = transparentAtTop ?? (pathname === "/" || pathname === "/about" || pathname === "/shop" || pathname === "/contact" || pathname === "/journal");
   const isTransparent = enableTransparent && !isScrolled;
@@ -202,32 +203,23 @@ export function Navbar({
 
           {/* Right Action Icons */}
           {!minimal ? (
-            <div className="flex items-center gap-3 text-foreground">
+            <div className="flex items-center gap-2 text-foreground sm:gap-3">
               {/* Search Toggle Icon */}
               <button
                 type="button"
                 aria-label="Open search"
                 onClick={() => setIsSearchOpen(!isSearchOpen)}
-                className="grid h-10 w-10 place-items-center rounded-full hover:bg-primary/5 text-foreground hover:text-primary transition-colors"
+                className="grid h-10 w-10 place-items-center rounded-full border border-primary/10 bg-white/60 text-foreground shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-primary/20 hover:bg-white hover:text-primary hover:shadow-sm"
               >
                 <Search className="h-5 w-5 stroke-[1.8]" />
               </button>
-
-              {/* User Account Link Icon */}
-              <Link
-                href="/contact"
-                aria-label="User Account"
-                className="hidden sm:grid h-10 w-10 place-items-center rounded-full hover:bg-primary/5 text-foreground hover:text-primary transition-colors"
-              >
-                <FiUser className="h-5 w-5 stroke-[1.8]" />
-              </Link>
 
               {/* Cart Icon with Terracotta Badge */}
               <button
                 type="button"
                 aria-label={`Cart with ${cartCount} items`}
                 onClick={() => setIsCartDrawerOpen(true)}
-                className="relative grid h-10 w-10 place-items-center rounded-full hover:bg-primary/5 text-foreground hover:text-primary transition-colors"
+                className="relative grid h-10 w-10 place-items-center rounded-full border border-primary/10 bg-white/60 text-foreground shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-primary/20 hover:bg-white hover:text-primary hover:shadow-sm"
               >
                 <FiShoppingBag className="h-5 w-5 stroke-[1.8]" />
                 {cartCount > 0 && (
@@ -237,12 +229,21 @@ export function Navbar({
                 )}
               </button>
 
+              {/* User Account Link Icon */}
+              <Link
+                href="/profile"
+                aria-label="User Account"
+                className="hidden h-10 w-10 place-items-center rounded-full border border-primary/10 bg-white/60 text-foreground shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-primary/20 hover:bg-white hover:text-primary hover:shadow-sm sm:grid"
+              >
+                <FiUser className="h-5 w-5 stroke-[1.8]" />
+              </Link>
+
               {/* Mobile Menu Toggle Button */}
               <button
                 type="button"
                 aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="grid h-10 w-10 place-items-center rounded-full md:hidden hover:bg-primary/5 text-foreground hover:text-primary transition-colors"
+                className="grid h-10 w-10 place-items-center rounded-full border border-primary/10 bg-white/60 text-foreground shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-primary/20 hover:bg-white hover:text-primary hover:shadow-sm md:hidden"
               >
                 {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
               </button>
@@ -373,86 +374,104 @@ export function Navbar({
 
       {/* Slide-Over Quick Cart Drawer */}
       {isCartDrawerOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-xs animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex justify-end bg-text/35 backdrop-blur-sm animate-in fade-in">
           <div
             className="fixed inset-0"
             onClick={() => setIsCartDrawerOpen(false)}
             aria-hidden="true"
           />
-          <div className="relative w-full max-w-md bg-cream h-full flex flex-col shadow-2xl z-10 animate-in slide-in-from-right duration-300">
+          <div className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-primary/10 bg-cream shadow-2xl animate-in slide-in-from-right duration-300">
             {/* Header */}
-            <div className="flex items-center justify-between p-6 border-b border-primary/10 bg-white">
-              <div className="flex items-center gap-2">
-                <FiShoppingBag className="h-5 w-5 text-primary" />
-                <h3 className="font-serif text-xl font-bold text-foreground">Your Cart ({cartCount})</h3>
+            <div className="flex items-center justify-between border-b border-primary/10 bg-leaf/70 px-6 py-5">
+              <div className="flex items-center gap-3">
+                <span className="grid h-11 w-11 place-items-center rounded-full border border-primary/10 bg-white text-primary shadow-sm"><FiShoppingBag className="h-5 w-5" /></span>
+                <div>
+                  <h3 className="font-serif text-xl text-foreground">Your Cart</h3>
+                  <p className="mt-0.5 text-xs text-muted">{cartCount} {cartCount === 1 ? "thoughtful find" : "thoughtful finds"}</p>
+                </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsCartDrawerOpen(false)}
-                className="grid h-8 w-8 place-items-center rounded-full hover:bg-primary/10 text-foreground"
+                aria-label="Close cart"
+                className="grid h-9 w-9 place-items-center rounded-full border border-primary/10 bg-white/75 text-foreground transition-colors hover:bg-white"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             {/* Cart Items List */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-4">
-              <div className="flex gap-4 p-4 rounded-xl bg-white border border-primary/10 shadow-xs">
-                <div className="h-20 w-20 rounded-lg bg-leaf flex items-center justify-center font-serif text-xs text-primary font-semibold">
-                  Bamboo Mug
-                </div>
-                <div className="flex-1 flex flex-col justify-between">
-                  <div>
-                    <h4 className="font-serif text-base font-semibold text-foreground">Bamboo Mug</h4>
-                    <p className="text-xs text-muted">Natural Finish · 350ml</p>
+            <div className="flex-1 space-y-4 overflow-y-auto p-5 sm:p-6">
+              {cartItems.length ? cartItems.map((item) => (
+                <div key={item.slug} className="flex gap-4 rounded-2xl border border-primary/10 bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
+                  <div className="grid h-20 w-20 shrink-0 place-items-center rounded-xl border border-primary/5 bg-gradient-to-br from-leaf to-cream font-serif text-xs font-semibold tracking-wider text-primary">
+                    {item.name.slice(0, 2).toUpperCase()}
                   </div>
-                  <div className="flex items-center justify-between mt-2">
-                    <span className="text-sm font-bold text-primary">$24.00</span>
-                    <span className="text-xs text-muted">Qty: 1</span>
+                  <div className="flex min-w-0 flex-1 flex-col justify-between">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <h4 className="truncate font-serif text-base font-semibold text-foreground">{item.name}</h4>
+                        {item.category && <p className="text-xs text-muted">{item.category}</p>}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => removeItem(item.slug)}
+                        aria-label={`Remove ${item.name} from cart`}
+                        className="text-xs text-muted underline decoration-primary/20 underline-offset-4 transition-colors hover:text-primary"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                    <div className="mt-2 flex items-center justify-between gap-3">
+                      <span className="text-sm font-bold text-primary">
+                        ₹{(item.price * item.quantity).toLocaleString("en-IN")}
+                      </span>
+                      <div className="inline-flex h-9 items-center rounded-full border border-primary/15 bg-cream text-xs">
+                        <button
+                          type="button"
+                          aria-label={`Decrease quantity of ${item.name}`}
+                          disabled={item.quantity <= 1}
+                          onClick={() => setQuantity(item.slug, item.quantity - 1)}
+                          className="grid h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:bg-leaf hover:text-primary disabled:opacity-40"
+                        >
+                          −
+                        </button>
+                        <span className="min-w-5 text-center">{item.quantity}</span>
+                        <button
+                          type="button"
+                          aria-label={`Increase quantity of ${item.name}`}
+                          onClick={() => setQuantity(item.slug, item.quantity + 1)}
+                          className="grid h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:bg-leaf hover:text-primary"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-
-              <div className="flex gap-4 p-4 rounded-xl bg-white border border-primary/10 shadow-xs">
-                <div className="h-20 w-20 rounded-lg bg-leaf flex items-center justify-center font-serif text-xs text-primary font-semibold">
-                  Serving Bowl
+              )) : (
+                <div className="rounded-2xl border border-primary/10 bg-white p-8 text-center shadow-sm">
+                  <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-leaf text-primary"><FiShoppingBag className="h-5 w-5" /></span>
+                  <p className="mt-4 font-serif text-xl text-text">Your cart is empty</p>
+                  <p className="mt-2 text-sm text-muted">Add a bamboo favorite to get started.</p>
                 </div>
-                <div className="flex-1 flex flex-col justify-between">
-                  <div>
-                    <h4 className="font-serif text-base font-semibold text-foreground">Serving Bowl</h4>
-                    <p className="text-xs text-muted">Hand-carved Bamboo</p>
-                  </div>
-                  <div className="flex items-center justify-between mt-2">
-                    <span className="text-sm font-bold text-primary">$42.00</span>
-                    <span className="text-xs text-muted">Qty: 1</span>
-                  </div>
-                </div>
-              </div>
+              )}
             </div>
 
-            {/* Subtotal & Checkout Actions */}
-            <div className="p-6 border-t border-primary/10 bg-white space-y-4">
-              <div className="flex justify-between text-sm font-medium text-foreground">
-                <span>Subtotal</span>
-                <span className="font-bold text-primary text-base">$66.00</span>
+            {/* Subtotal and cart action */}
+            <div className="space-y-4 border-t border-primary/10 bg-white p-5 sm:p-6">
+              <div className="flex items-end justify-between text-sm">
+                <span className="text-muted">Subtotal</span>
+                <span className="text-lg font-semibold text-primary">₹{subtotal.toLocaleString("en-IN")}</span>
               </div>
-              <p className="text-xs text-muted">Taxes and shipping calculated at checkout.</p>
-              <div className="grid grid-cols-2 gap-3">
-                <Link
-                  href="/cart"
-                  onClick={() => setIsCartDrawerOpen(false)}
-                  className="rounded-xl border border-primary/20 py-3 text-center text-sm font-semibold text-foreground hover:bg-leaf transition-colors"
-                >
-                  View Cart
-                </Link>
-                <Link
-                  href="/checkout"
-                  onClick={() => setIsCartDrawerOpen(false)}
-                  className="rounded-xl bg-primary py-3 text-center text-sm font-semibold text-white hover:bg-primary/90 transition-colors shadow-sm"
-                >
-                  Checkout
-                </Link>
-              </div>
+              <p className="text-xs leading-5 text-muted">Taxes and shipping are calculated at checkout.</p>
+              <Link
+                href="/cart"
+                onClick={() => setIsCartDrawerOpen(false)}
+                className="flex h-12 w-full items-center justify-center rounded-full bg-primary text-sm font-semibold text-white shadow-md shadow-primary/15 transition-colors hover:bg-text"
+              >
+                View Cart <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
             </div>
           </div>
         </div>
