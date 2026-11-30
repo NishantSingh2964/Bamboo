@@ -1,19 +1,18 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { footerGroups } from "@/lib/site-data";
+import { CmsImageSlot } from "@/components/ui/cms-image-slot";
+import { RiLeafLine } from "react-icons/ri";
 
-export function Footer() {
+export function Footer({ logoImage, logoAlt }: { logoImage?: unknown; logoAlt?: string }) {
   return (
     <footer className="bg-cream py-12">
       <Container>
         <div className="grid gap-10 border-b border-primary/10 pb-10 md:grid-cols-[1.5fr_repeat(4,1fr)]">
           <div>
-            <Link className="font-serif text-4xl tracking-[0.12em] text-text" href="/">
-              VANA
+            <Link className="inline-flex min-h-14 items-center" href="/" aria-label="VANA home">
+              {logoImage ? <CmsImageSlot image={logoImage} alt={logoAlt ?? "VANA"} label="VANA brand logo" className="h-12 w-44 rounded-none border-0 bg-transparent" imageClassName="object-contain object-left" /> : <RiLeafLine aria-label="VANA" className="h-8 w-8 text-primary" />}
             </Link>
-            <p className="mt-4 max-w-xs text-sm leading-6 text-muted">
-              Bamboo homeware shaped for slower, better everyday rituals.
-            </p>
           </div>
           {footerGroups.map((group) => (
             <div key={group.title}>
@@ -56,5 +55,7 @@ export function Footer() {
     </footer>
   );
 }
+
+
 
 

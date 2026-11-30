@@ -805,3 +805,9 @@ export async function getPolicyCenterSettings(): Promise<PolicyCenterSettings | 
   try { return await client.fetch<PolicyCenterSettings | null>(`*[_type == "policyCenterSettings"] | order(_updatedAt desc)[0]{heroImage, heroImageAlt}`); }
   catch (error) { console.warn("Sanity fetch error (policyCenterSettings):", error); return null; }
 }
+
+export type SiteBrandSettings = { logoImage?: unknown; logoImageAlt?: string };
+export async function getSiteBrandSettings(): Promise<SiteBrandSettings | null> {
+  try { return await client.fetch<SiteBrandSettings | null>(`*[_type == "siteSettings"] | order(_updatedAt desc)[0]{logoImage, logoImageAlt}`); }
+  catch (error) { console.warn("Sanity fetch error (siteSettings brand logo):", error); return null; }
+}

@@ -8,6 +8,7 @@ import {
   getAllProducts,
   getProductDetailSettings,
   getHomePageContent,
+  getSiteBrandSettings,
   type CmsProduct,
 } from "@/sanity/lib/content";
 import { GlobalNewsletterCta } from "@/components/home/newsletter-cta";
@@ -53,11 +54,12 @@ function resolveImageUrl(img?: unknown): string {
 export default async function ProductDetailPage(props: { params: Promise<{ slug: string }> }) {
   const { slug } = await props.params;
 
-  const [cmsProduct, allProducts, settings, homeContent] = await Promise.all([
+  const [cmsProduct, allProducts, settings, homeContent, brandSettings] = await Promise.all([
     getProductBySlug(slug),
     getAllProducts(),
     getProductDetailSettings(),
     getHomePageContent(),
+    getSiteBrandSettings(),
   ]);
 
   if (!cmsProduct) {
@@ -128,7 +130,7 @@ export default async function ProductDetailPage(props: { params: Promise<{ slug:
 
   return (
     <>
-      <Navbar />
+      <Navbar logoImage={brandSettings?.logoImage} logoAlt={brandSettings?.logoImageAlt} />
       <main className="bg-cream min-h-screen">
         {/* Breadcrumb Navigation */}
         <Container className="py-5">
@@ -260,7 +262,8 @@ export default async function ProductDetailPage(props: { params: Promise<{ slug:
         {/* Global Newsletter CTA Section */}
         <GlobalNewsletterCta content={homeContent?.newsletterSection ?? (homeContent?.newsletterCta as any)} />
       </main>
-      <Footer />
+      <Footer logoImage={brandSettings?.logoImage} logoAlt={brandSettings?.logoImageAlt} />
     </>
   );
 }
+

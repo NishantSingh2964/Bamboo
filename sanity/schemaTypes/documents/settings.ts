@@ -10,6 +10,8 @@ export const siteSettings = defineType({
   fields: [
     defineField({ name: "siteName", title: "Site Name", type: "string", initialValue: "VANA" }),
     defineField({ name: "tagline", title: "Tagline", type: "string" }),
+    defineField({ name: "logoImage", title: "Brand Logo Image", type: "image", options: { hotspot: true }, description: "Logo image displayed in the site navigation and footer." }),
+    defineField({ name: "logoImageAlt", title: "Brand Logo Alt Text", type: "string", initialValue: "VANA" }),
     defineField({
       name: "navigation",
       title: "Navigation",
@@ -42,3 +44,4 @@ export const siteSettings = defineType({
     defineField({ name: "seo", title: "Default SEO", type: "seo" }),
   ],
 });
+

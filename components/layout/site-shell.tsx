@@ -1,7 +1,8 @@
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
+import { getSiteBrandSettings } from "@/sanity/lib/content";
 
-export function SiteShell({
+export async function SiteShell({
   children,
   minimalNav = false,
   transparentNav,
@@ -10,11 +11,13 @@ export function SiteShell({
   minimalNav?: boolean;
   transparentNav?: boolean;
 }) {
+  const brand = await getSiteBrandSettings();
   return (
     <>
-      <Navbar minimal={minimalNav} transparentAtTop={transparentNav} />
+      <Navbar minimal={minimalNav} transparentAtTop={transparentNav} logoImage={brand?.logoImage} logoAlt={brand?.logoImageAlt} />
       <main className="flex-1">{children}</main>
-      <Footer />
+      <Footer logoImage={brand?.logoImage} logoAlt={brand?.logoImageAlt} />
     </>
   );
 }
+

@@ -2,7 +2,7 @@ import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { CmsImageSlot } from "@/components/ui/cms-image-slot";
 import { Container } from "@/components/ui/container";
-import { getAllProducts, getAllProductCategories, getHomePageContent, getShopPageContent } from "@/sanity/lib/content";
+import { getAllProducts, getAllProductCategories, getHomePageContent, getShopPageContent, getSiteBrandSettings } from "@/sanity/lib/content";
 import { Leaf, ShieldCheck, House, Truck } from "lucide-react";
 import { ShopCatalogView, DEFAULT_SHOP_PRODUCTS, type ShopProduct } from "@/components/shop/shop-catalog-view";
 import { GlobalNewsletterCta } from "@/components/home/newsletter-cta";
@@ -26,11 +26,12 @@ export default async function ShopPage(props: {
   const searchParams = props.searchParams ? await props.searchParams : undefined;
   const initialCategory = typeof searchParams?.category === "string" ? searchParams.category : undefined;
 
-  const [content, homeContent, cmsProducts, cmsCategories] = await Promise.all([
+  const [content, homeContent, cmsProducts, cmsCategories, brandSettings] = await Promise.all([
     getShopPageContent(),
     getHomePageContent(),
     getAllProducts(),
     getAllProductCategories(),
+    getSiteBrandSettings(),
   ]);
 
   const shopCategories = cmsCategories?.length
@@ -89,7 +90,7 @@ export default async function ShopPage(props: {
 
   return (
     <>
-      <Navbar transparentAtTop />
+      <Navbar transparentAtTop logoImage={brandSettings?.logoImage} logoAlt={brandSettings?.logoImageAlt} />
       <main className="bg-cream">
         <section className="relative -mt-[76px] overflow-hidden bg-cream border-b border-primary/10 min-h-[520px] lg:min-h-[600px] flex items-center">
           {/* Full Background Image */}
@@ -153,7 +154,8 @@ export default async function ShopPage(props: {
         {/* Global Newsletter CTA Section - Uses the exact same newsletter from Home Page */}
         <GlobalNewsletterCta content={homeContent?.newsletterSection ?? (homeContent?.newsletterCta as any)} />
       </main>
-      <Footer />
+      <Footer logoImage={brandSettings?.logoImage} logoAlt={brandSettings?.logoImageAlt} />
     </>
   );
 }
+

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Show, UserButton } from "@clerk/nextjs";
 import { Container } from "@/components/ui/container";
+import { CmsImageSlot } from "@/components/ui/cms-image-slot";
 import { useCart } from "@/components/cart/cart-provider";
 // Icons from lucide-react
 import { Search, ChevronDown, Menu, X, ArrowRight, Sparkles, UserRound } from "lucide-react";
@@ -31,9 +32,13 @@ const navLinks = [
 export function Navbar({
   minimal = false,
   transparentAtTop,
+  logoImage,
+  logoAlt,
 }: {
   minimal?: boolean;
   transparentAtTop?: boolean;
+  logoImage?: unknown;
+  logoAlt?: string;
 }) {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -99,15 +104,9 @@ export function Navbar({
       >
         <Container className="flex h-[76px] items-center justify-between gap-6">
           {/* Left Branding: Logo + Subtitle */}
-          <div className="flex items-center gap-3">
-            <Link href="/" className="group flex items-center gap-3">
-              <span className="font-serif text-3xl sm:text-4xl tracking-[0.14em] font-bold text-foreground group-hover:text-primary transition-colors">
-                VANA
-              </span>
-              <span className="h-5 w-[1px] bg-foreground/20 hidden sm:inline-block" aria-hidden="true" />
-              <span className="text-[11px] uppercase tracking-[0.18em] font-semibold text-muted/80 hidden sm:inline-block">
-                Bamboo Homeware
-              </span>
+          <div className="flex items-center">
+            <Link href="/" aria-label="VANA home" className="group flex h-14 items-center">
+              {logoImage ? <CmsImageSlot image={logoImage} alt={logoAlt ?? "VANA"} label="VANA brand logo" className="h-12 w-40 rounded-none border-0 bg-transparent" imageClassName="object-contain object-left transition-opacity group-hover:opacity-80" /> : <RiLeafLine aria-label="VANA" className="h-8 w-8 text-primary transition-colors group-hover:text-accent" />}
             </Link>
           </div>
 
@@ -335,8 +334,8 @@ export function Navbar({
       {isMobileMenuOpen && (
         <div className="fixed inset-0 z-50 flex flex-col bg-cream md:hidden animate-in fade-in slide-in-from-right duration-200">
           <div className="flex h-[76px] items-center justify-between px-6 border-b border-primary/10">
-            <Link href="/" className="font-serif text-3xl tracking-[0.14em] font-bold text-foreground">
-              VANA
+            <Link href="/" aria-label="VANA home" className="flex h-14 items-center">
+              {logoImage ? <CmsImageSlot image={logoImage} alt={logoAlt ?? "VANA"} label="VANA brand logo" className="h-12 w-40 rounded-none border-0 bg-transparent" imageClassName="object-contain object-left" /> : <RiLeafLine aria-label="VANA" className="h-8 w-8 text-primary" />}
             </Link>
             <button
               type="button"
@@ -526,3 +525,5 @@ export function Navbar({
     </>
   );
 }
+
+
