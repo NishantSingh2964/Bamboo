@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { currentUser } from "@clerk/nextjs/server";
 import { CalendarDays, ChevronRight, Coins, PackageCheck, UserRound } from "lucide-react";
 import { CmsImageSlot } from "@/components/ui/cms-image-slot";
+import { PromiseCta } from "@/components/home/promise-cta";
 import { Container } from "@/components/ui/container";
-import { getProfilePageContent, getVanaCoinsPageContent, type VanaCoinsPageContent } from "@/sanity/lib/content";
+import { getHomePageContent, getProfilePageContent, getVanaCoinsPageContent, type VanaCoinsPageContent } from "@/sanity/lib/content";
 
 const navigation = [
   { label: "Overview", href: "/profile", key: "overview", icon: UserRound },
@@ -14,7 +16,7 @@ const navigation = [
 export type ProfileSection = (typeof navigation)[number]["key"];
 
 const pageCopy: Record<ProfileSection, { title: string; description: string }> = {
-  overview: { title: "Welcome back, Maya.", description: "A little home for your details, orders, and rewards." },
+  overview: { title: "Welcome back.", description: "Your account details, orders, and rewards." },
   orders: { title: "Your orders.", description: "Follow your current delivery and revisit past VANA favorites." },
   coins: { title: "Your VANA coins.", description: "See your rewards balance and how coins can make your next order a little sweeter." },
   details: { title: "Your personal details.", description: "Keep your contact information and delivery address up to date." },
@@ -26,21 +28,44 @@ export async function ProfileLayout({
   coinsContent,
   title,
   description,
+  user,
 }: {
   active: ProfileSection;
   children: React.ReactNode;
   coinsContent?: VanaCoinsPageContent | null;
   title?: string;
   description?: string;
+  user?: Awaited<ReturnType<typeof currentUser>>;
 }) {
-  const [profileSettings, fetchedCoinSettings] = await Promise.all([
+  const [clerkUser, profileSettings, fetchedCoinSettings, homeContent] = await Promise.all([
+    user === undefined ? currentUser() : Promise.resolve(user),
     getProfilePageContent(),
     coinsContent ? Promise.resolve(coinsContent) : getVanaCoinsPageContent(),
+    getHomePageContent(),
   ]);
   const coinSettings = coinsContent ?? fetchedCoinSettings;
   const copy = pageCopy[active];
+  const displayName =
+    [clerkUser?.firstName, clerkUser?.lastName].filter(Boolean).join(" ") ||
+    clerkUser?.username ||
+    "Your account";
+  const emailAddress = clerkUser?.primaryEmailAddress?.emailAddress ?? "No email address";
+  const memberSince = clerkUser
+    ? new Date(clerkUser.createdAt).toLocaleDateString("en-US", { month: "long", year: "numeric" })
+    : "Date unavailable";
+  const initials =
+    displayName
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0])
+      .join("")
+      .toUpperCase() || "U";
+  const pageTitle =
+    title ?? (active === "overview" && clerkUser ? `Welcome back, ${displayName}.` : copy.title);
 
   return (
+    <>
     <main className="min-h-screen bg-cream">
       <section className="relative isolate overflow-hidden border-b border-primary/10 bg-leaf/70">
         {profileSettings?.heroImage ? (
@@ -60,11 +85,11 @@ export async function ProfileLayout({
             </div>
             <div className="flex flex-col justify-between gap-7 md:flex-row md:items-end">
               <div>
-                <h1 className="font-serif text-4xl font-normal leading-tight text-text sm:text-5xl">{title ?? copy.title}</h1>
+                <h1 className="font-serif text-4xl font-normal leading-tight text-text sm:text-5xl">{pageTitle}</h1>
                 <p className="mt-3 max-w-xl text-sm leading-6 text-muted sm:text-base">{description ?? copy.description}</p>
               </div>
               <span className="inline-flex w-fit items-center gap-2 rounded-full border border-primary/10 bg-white/65 px-3 py-2 text-xs font-medium text-muted">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" />Profile preview · sample account
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />Clerk account
               </span>
             </div>
           </div>
@@ -77,10 +102,10 @@ export async function ProfileLayout({
             <aside className="space-y-5 lg:sticky lg:top-28">
               <div className="rounded-2xl border border-primary/10 bg-white p-5 shadow-sm">
                 <div className="flex items-center gap-3">
-                  <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-primary font-serif text-lg text-white">MS</div>
+                  <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-primary font-serif text-lg text-white">{initials}</div>
                   <div className="min-w-0">
-                    <p className="truncate font-serif text-lg text-text">Maya Sharma</p>
-                    <p className="text-xs text-muted">VANA member since 2025</p>
+                    <p className="truncate font-serif text-lg text-text">{displayName}</p>
+                    <p className="truncate text-xs text-muted">{clerkUser?.username ? `@${clerkUser.username}` : emailAddress}</p>
                   </div>
                 </div>
                 <nav aria-label="Account sections" className="mt-5 space-y-1 border-t border-primary/10 pt-4">
@@ -96,7 +121,7 @@ export async function ProfileLayout({
                   ))}
                 </nav>
                 <div className="mt-4 flex items-center gap-2 border-t border-primary/10 pt-4 text-xs text-muted">
-                  <CalendarDays className="h-4 w-4 text-primary" />Member since January 2025
+                  <CalendarDays className="h-4 w-4 text-primary" />Member since {memberSince}
                 </div>
               </div>
               <Link href="/profile/coins" className="block rounded-2xl border border-primary/10 bg-gradient-to-br from-leaf/80 to-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/20 hover:shadow-md">
@@ -121,5 +146,10 @@ export async function ProfileLayout({
         </Container>
       </section>
     </main>
+    <PromiseCta content={homeContent?.newsletterCta} />
+    </>
   );
 }
+
+
+

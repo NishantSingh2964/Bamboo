@@ -48,11 +48,13 @@ export function Footer() {
         <div className="mt-5 flex flex-col justify-between gap-3 text-xs text-muted sm:flex-row">
           <p>&copy; 2026 VANA. All rights reserved.</p>
           <div className="flex gap-5">
-            <Link href="/privacy">Privacy Policy</Link>
-            <Link href="/terms">Terms of Service</Link>
+            <Link href="/policies/privacy-policy">Privacy Policy</Link>
+            <Link href="/policies/terms-of-service">Terms of Service</Link>
           </div>
         </div>
       </Container>
     </footer>
   );
 }
+
+

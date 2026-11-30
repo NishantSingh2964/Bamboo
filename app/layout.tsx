@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ClerkProvider } from "@clerk/nextjs";
 import { CartProvider } from "@/components/cart/cart-provider";
 import "./globals.css";
 
@@ -11,7 +12,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <body className="flex min-h-full flex-col bg-background text-text">
-        <CartProvider>{children}</CartProvider>
+        <ClerkProvider>
+          <CartProvider>{children}</CartProvider>
+        </ClerkProvider>
       </body>
     </html>
   );

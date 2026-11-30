@@ -412,8 +412,22 @@ export const policyPage = defineType({
   fields: [
     defineField({ name: "title", title: "Title", type: "string", validation: (Rule) => Rule.required() }),
     defineField({ name: "slug", title: "Slug", type: "slug", options: { source: "title" }, validation: (Rule) => Rule.required() }),
+    defineField({ name: "description", title: "Introduction", type: "text", rows: 3 }),
+    defineField({ name: "menuOrder", title: "Sidebar Order", type: "number" }),
     defineField({ name: "lastUpdated", title: "Last Updated", type: "date" }),
     defineField({ name: "sections", title: "Sections", type: "array", of: [{ type: "policySection" }] }),
     defineField({ name: "seo", title: "SEO", type: "seo" }),
   ],
+});
+
+
+export const policyCenterSettings = defineType({
+  name: "policyCenterSettings",
+  title: "Policy Center Settings",
+  type: "document",
+  fields: [
+    defineField({ name: "heroImage", title: "Shared Policy Hero Background Image", type: "image", options: { hotspot: true } }),
+    defineField({ name: "heroImageAlt", title: "Hero Image Alt Text", type: "string" }),
+  ],
+  preview: { prepare: () => ({ title: "Policy Center Settings" }) },
 });

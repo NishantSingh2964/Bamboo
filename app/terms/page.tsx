@@ -1,5 +1,3 @@
-import { PolicyPage } from "@/components/sections/policy-page";
+import { redirect } from "next/navigation";
+export default function TermsRoute() { redirect("/policies/terms-of-service"); }
 
-export default function TermsPage() {
-  return <PolicyPage title="Terms" />;
-}

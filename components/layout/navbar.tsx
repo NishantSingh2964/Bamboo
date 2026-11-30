@@ -1,14 +1,15 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { Suspense, useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Show, UserButton } from "@clerk/nextjs";
 import { Container } from "@/components/ui/container";
 import { useCart } from "@/components/cart/cart-provider";
 // Icons from lucide-react
-import { Search, ChevronDown, Menu, X, ArrowRight, Sparkles } from "lucide-react";
+import { Search, ChevronDown, Menu, X, ArrowRight, Sparkles, UserRound } from "lucide-react";
 // Icons from react-icons
-import { FiShoppingBag, FiUser, FiHeart, FiSearch } from "react-icons/fi";
+import { FiShoppingBag, FiHeart, FiSearch } from "react-icons/fi";
 import { RiLeafLine } from "react-icons/ri";
 
 const shopCategories = [
@@ -229,14 +230,31 @@ export function Navbar({
                 )}
               </button>
 
-              {/* User Account Link Icon */}
-              <Link
-                href="/profile"
-                aria-label="User Account"
-                className="hidden h-10 w-10 place-items-center rounded-full border border-primary/10 bg-white/60 text-foreground shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-primary/20 hover:bg-white hover:text-primary hover:shadow-sm sm:grid"
-              >
-                <FiUser className="h-5 w-5 stroke-[1.8]" />
-              </Link>
+              <div className="hidden items-center gap-2 sm:flex">
+                <Suspense fallback={null}>
+                  <Show when="signed-out">
+                    <Link
+                      href="/sign-in"
+                      className="rounded-full px-3 py-2 text-sm font-semibold text-foreground transition-colors hover:text-primary"
+                    >
+                      Sign in
+                    </Link>
+                  </Show>
+                  <Show when="signed-in">
+                    <UserButton>
+                      <UserButton.MenuItems>
+                        <UserButton.Link
+                          label="My account"
+                          labelIcon={<UserRound className="h-4 w-4" />}
+                          href="/profile"
+                        />
+                        <UserButton.Action label="manageAccount" />
+                        <UserButton.Action label="signOut" />
+                      </UserButton.MenuItems>
+                    </UserButton>
+                  </Show>
+                </Suspense>
+              </div>
 
               {/* Mobile Menu Toggle Button */}
               <button
@@ -346,6 +364,35 @@ export function Navbar({
                 );
               })}
             </nav>
+
+            <div className="border-b border-primary/10 pb-6">
+              <Suspense fallback={null}>
+                <Show when="signed-out">
+                  <Link
+                    href="/sign-in"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="flex h-11 items-center justify-center rounded-full border border-primary/20 bg-white text-sm font-semibold text-foreground"
+                  >
+                    Log in
+                  </Link>
+                </Show>
+                <Show when="signed-in">
+                  <div className="flex justify-end">
+                    <UserButton>
+                      <UserButton.MenuItems>
+                        <UserButton.Link
+                          label="My account"
+                          labelIcon={<UserRound className="h-4 w-4" />}
+                          href="/profile"
+                        />
+                        <UserButton.Action label="manageAccount" />
+                        <UserButton.Action label="signOut" />
+                      </UserButton.MenuItems>
+                    </UserButton>
+                  </div>
+                </Show>
+              </Suspense>
+            </div>
 
             <div className="pt-6 space-y-4">
               <p className="text-xs font-bold uppercase tracking-wider text-muted">Categories</p>

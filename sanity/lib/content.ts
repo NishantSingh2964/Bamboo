@@ -781,3 +781,27 @@ export async function getBlogPostBySlug(slug: string): Promise<CmsBlogPost | nul
     return null;
   }
 }
+export type CmsPolicyBlock = {
+  _key?: string;
+  style?: string;
+  listItem?: string;
+  children?: Array<{ text?: string }>;
+};
+export type CmsPolicySection = { _key?: string; title?: string; body?: CmsPolicyBlock[] };
+export type CmsPolicyPage = { title?: string; description?: string; slug?: { current?: string }; menuOrder?: number; lastUpdated?: string; sections?: CmsPolicySection[] };
+
+export async function getPolicyPages(): Promise<CmsPolicyPage[]> {
+  try {
+    return (await client.fetch<CmsPolicyPage[] | null>(`*[_type == "policyPage"] | order(menuOrder asc, title asc){title, description, slug, menuOrder, lastUpdated, sections[]{_key, title, body[]{_key, style, listItem, children[]{text}}}}`)) ?? [];
+  } catch (error) {
+    console.warn("Sanity fetch error (policyPage):", error);
+    return [];
+  }
+}
+
+
+export type PolicyCenterSettings = { heroImage?: unknown; heroImageAlt?: string };
+export async function getPolicyCenterSettings(): Promise<PolicyCenterSettings | null> {
+  try { return await client.fetch<PolicyCenterSettings | null>(`*[_type == "policyCenterSettings"] | order(_updatedAt desc)[0]{heroImage, heroImageAlt}`); }
+  catch (error) { console.warn("Sanity fetch error (policyCenterSettings):", error); return null; }
+}

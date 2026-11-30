@@ -9,6 +9,7 @@ import {
   faqPage,
   homePage,
   policyPage,
+  policyCenterSettings,
   productDetailPageSettings,
   shopPage,
 } from "./documents/pages";
@@ -52,5 +53,9 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     faqPage,
     contactPage,
     policyPage,
+    policyCenterSettings,
   ],
 };
+
+
+

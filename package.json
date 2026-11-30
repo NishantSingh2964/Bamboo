@@ -7,9 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "seed:vana-coins": "node scripts/seed-vana-coins-page.mjs"
+    "seed:vana-coins": "node scripts/seed-vana-coins-page.mjs",
+    "seed:policies": "node scripts/seed-policy-pages.mjs"
   },
   "dependencies": {
+    "@clerk/nextjs": "^7.10.10",
     "@sanity/image-url": "^2.1.1",
     "@sanity/vision": "^6.14.1",
     "lucide-react": "^1.47.0",

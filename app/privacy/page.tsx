@@ -1,5 +1,3 @@
-import { PolicyPage } from "@/components/sections/policy-page";
+import { redirect } from "next/navigation";
+export default function PrivacyRoute() { redirect("/policies/privacy-policy"); }
 
-export default function PrivacyPage() {
-  return <PolicyPage title="Privacy Policy" />;
-}

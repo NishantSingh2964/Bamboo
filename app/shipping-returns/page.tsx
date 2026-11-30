@@ -1,5 +1,2 @@
-import { PolicyPage } from "@/components/sections/policy-page";
-
-export default function ShippingReturnsPage() {
-  return <PolicyPage title="Shipping & Returns" />;
-}
+import { redirect } from "next/navigation";
+export default function ShippingReturnsRoute() { redirect("/policies/shipping-policy"); }
