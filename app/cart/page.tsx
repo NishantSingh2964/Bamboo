@@ -5,6 +5,8 @@ import { CartContents } from "@/components/cart/cart-contents";
 import { PromiseCta } from "@/components/home/promise-cta";
 import { getCartPageContent, getHomePageContent } from "@/sanity/lib/content";
 
+export const revalidate = 0;
+
 export default async function CartPage() {
   const [pageContent, homeContent] = await Promise.all([
     getCartPageContent(),
@@ -60,3 +62,4 @@ export default async function CartPage() {
     </SiteShell>
   );
 }
+
